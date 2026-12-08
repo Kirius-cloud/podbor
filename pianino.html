@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#a3141c">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Пианино — курс для начинающих · Нота за нотой</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Montserrat:wght@400;500;600&family=Noto+Music&display=swap" rel="stylesheet">
+<style>
+:root{--blk:#0c0c0c;--blk2:#161616;--blk3:#222;--wht:#ffffff;--paper:#f4f2ee;--ink:#141414;--ink2:#4a4844;--muted:#8a8780;--gold:#c9a24c;--gold2:#e2c06e;--goldD:#9c7a2e;--line:#e2ded6;--lineD:#2e2e2e;--lt:#ebe8e1;--lt2:#a29f98;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Montserrat',system-ui,sans-serif;--ok:#5f9a5f;--bad:#c0473f}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:15.5px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 22px}
+.top{position:sticky;top:0;z-index:30;background:var(--wht);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:22px;height:60px}
+.brand{font:500 22px/1 var(--serif);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.brand span{color:var(--gold);font-style:italic;text-transform:none;letter-spacing:0;font-size:19px}
+.tnav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}.tnav::-webkit-scrollbar{display:none}
+.tnav a{font-size:13px;color:var(--ink2);text-decoration:none;padding:8px 11px;white-space:nowrap;border-bottom:1px solid transparent}
+.tnav a:hover{color:var(--ink)}.tnav a[aria-current]{color:var(--ink);border-bottom-color:var(--gold)}
+.back{font-size:12.5px;color:var(--muted);text-decoration:none;white-space:nowrap}.back:hover{color:var(--gold)}
+main{min-height:70vh}
+.blk{background:var(--blk);color:var(--lt)}.wht{background:var(--wht)}.pap{background:var(--paper)}
+.band{padding:56px 0}
+h1,h2,h3{font-family:var(--serif);font-weight:500;text-transform:uppercase;letter-spacing:.03em;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,3.6vw,46px)}
+h3{font-size:22px;margin:28px 0 8px;letter-spacing:.04em}
+.sub{font-size:13.5px;color:var(--muted);margin:8px 0 0}.blk .sub{color:var(--lt2)}
+.hr{height:1px;background:var(--line);margin:18px 0 26px}.blk .hr{background:var(--lineD)}
+p{margin:0 0 12px}.muted{color:var(--muted)}.blk .muted{color:var(--lt2)}.small{font-size:13px}
+.gold{color:var(--gold)}
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 13.5px/1 var(--sans);background:var(--gold2);color:#1a1408;border:0;padding:15px 24px;cursor:pointer;text-decoration:none;letter-spacing:.02em}
+.btn:hover{background:var(--gold)}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1px currentColor}.btn.ghost:hover{background:rgba(201,162,76,.12)}
+.btn.small{padding:10px 15px;font-size:12.5px}.btn[disabled]{opacity:.4;cursor:default}
+.lnk{background:none;border:0;color:var(--gold);cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:3px;font-size:13px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+/* hero */
+.hero{display:grid;grid-template-columns:1.15fr 1fr;min-height:520px;background:var(--wht)}
+.hero .ph{position:relative;overflow:hidden;background:#111}.hero .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 50%}
+.hero .tx{padding:60px 48px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.hero .pre{font:400 15px/1.4 var(--serif);font-style:italic;color:var(--ink2);margin-bottom:14px}
+.hero h1{font-size:clamp(40px,5.4vw,74px);color:var(--gold);font-weight:400;letter-spacing:.04em}
+.hero h1 small{display:block;color:var(--ink);font-size:.46em;margin-top:8px;letter-spacing:.08em}
+.hero .arrow{color:var(--gold);font-size:26px;margin:14px 0 6px}
+.hero .res{font:italic 400 17px/1.3 var(--serif);color:var(--gold)}
+.hero .row{margin-top:26px;justify-content:center}
+/* цифры */
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:10px}
+.nums b{display:block;font:300 clamp(52px,6vw,78px)/1 var(--serif);color:var(--lt)}
+.nums span{font-size:13px;color:var(--lt2)}
+/* лента фото */
+.strip{display:grid;grid-template-columns:repeat(3,1fr);height:260px;overflow:hidden}.strip img{height:260px!important}.strip img{width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
+/* карточки */
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:30px}
+.card{background:var(--wht);border:1px solid var(--line);border-top:2px solid var(--gold);padding:44px 24px 24px;position:relative;box-shadow:0 8px 26px rgba(0,0,0,.06);font-size:14px;color:var(--ink2)}
+.card .ic{position:absolute;top:-22px;left:24px;width:44px;height:44px;border-radius:50%;background:var(--gold);display:grid;place-items:center;color:#fff}
+.card .ic svg{width:20px;height:20px}
+.card b{display:block;font:500 19px/1.2 var(--serif);text-transform:uppercase;letter-spacing:.04em;color:var(--ink);margin-bottom:6px}
+/* программа */
+.prog{display:flex;gap:14px;overflow-x:auto;padding:10px 2px 18px;scroll-snap-type:x mandatory}
+.mcard{flex:1 0 158px;min-height:330px;background:var(--wht);color:var(--ink);border-radius:18px;padding:18px 16px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;scroll-snap-align:start;position:relative;border:1px solid var(--lineD)}
+.mcard.cur{background:var(--blk2);color:var(--lt);border-color:var(--gold)}
+.mcard .n{font:300 54px/1 var(--serif);color:var(--gold)}
+.mcard .t{font:500 18px/1.1 var(--serif);text-transform:uppercase;letter-spacing:.03em}
+.mcard .ls{font-size:12.5px;list-style:none;padding:0;margin:8px 0 0}.mcard .ls a{text-decoration:none;display:block;padding:2px 0}.mcard .ls a:hover{color:var(--gold)}
+.mcard .ls .x{opacity:.45;pointer-events:none}
+.mcard .st{font-size:11.5px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+/* урок */
+.lh{display:grid;grid-template-columns:260px 1fr;min-height:240px}
+.lh .l{background:var(--blk);color:var(--lt);padding:28px;display:flex;flex-direction:column;justify-content:space-between}
+.lh .big{font:300 88px/.9 var(--serif);color:var(--gold)}.lh .big small{font-size:28px;color:var(--lt2)}
+.lh .r{background:var(--wht);padding:34px 40px}
+.lh h2{font-size:clamp(28px,3.4vw,44px)}
+.goal{margin-top:16px;font-size:16px;max-width:760px;color:var(--ink2)}
+.secnav{display:flex;border-bottom:1px solid var(--line);background:var(--wht);overflow-x:auto;position:sticky;top:60px;z-index:20}
+.secnav a{flex:1;text-align:center;padding:14px 10px;font-size:13px;text-decoration:none;color:var(--ink2);white-space:nowrap;border-bottom:2px solid transparent}
+.secnav a:hover{color:var(--ink);border-bottom-color:var(--gold)}.secnav a.ok::after{content:' ✓';color:var(--gold)}
+.sheet{padding:48px 0}
+.txt{max-width:800px}.txt ul,.txt ol{padding-left:22px}.txt li{margin:4px 0}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0 18px;max-width:860px}
+.tbl th,.tbl td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font-weight:600;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.blk .tbl th,.blk .tbl td{border-color:var(--lineD)}
+.note{border-left:2px solid var(--gold);padding:12px 18px;margin:16px 0;background:rgba(201,162,76,.08);max-width:800px}
+.ev{display:inline-block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border:1px solid currentColor;margin-right:6px;vertical-align:2px}
+.ev.s{color:var(--goldD)}.ev.e{color:var(--muted)}.blk .ev.s{color:var(--gold2)}
+.exs{display:grid;gap:12px;max-width:900px}
+.ex{border:1px solid var(--lineD);padding:16px 18px;display:grid;grid-template-columns:1fr auto;gap:6px 16px}
+.ex b{font:500 19px/1.2 var(--serif);text-transform:uppercase;letter-spacing:.03em;color:#fff}
+.ex .q{grid-column:1/-1;font-size:13px;color:var(--lt2)}
+.tag{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--lt2);border:1px solid var(--lineD);padding:3px 7px;height:max-content}
+.chk{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:14px}.chk input{width:18px;height:18px;accent-color:var(--gold)}
+/* тренажёр */
+.tr{background:var(--blk2);border:1px solid var(--lineD);padding:20px 22px 22px;margin:0 0 18px;color:var(--lt)}
+.tr-h{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.tr-h h4{margin:0;font:500 24px/1.1 var(--serif);text-transform:uppercase;letter-spacing:.04em;color:#fff}
+.tr-sc{font-size:12px;color:var(--lt2);letter-spacing:.04em}
+.tr-d{font-size:13.5px;color:var(--lt2);margin:6px 0 12px;max-width:780px}
+.lvls{display:flex;flex-wrap:wrap;margin:0 0 14px;border:1px solid var(--lineD);width:max-content;max-width:100%}
+.lvls button{background:transparent;border:0;color:var(--lt2);padding:8px 12px;cursor:pointer;font-size:12.5px}
+.lvls button+button{border-left:1px solid var(--lineD)}.lvls button[aria-pressed=true]{background:var(--gold2);color:#1a1408}
+.qbig{font:400 34px/1.2 var(--serif);margin:6px 0 12px}.qbig b{color:var(--gold2);font-weight:500}
+.fb{min-height:24px;margin:10px 0;font-size:14.5px}.fb b{color:#fff}
+.big-res{font:400 34px/1 var(--serif);color:var(--gold2);margin:4px 0 6px}
+.stbox{background:var(--wht);color:var(--ink);padding:6px 8px;margin:4px 0 12px;overflow-x:auto;border-radius:2px}
+svg.staff{display:block;width:100%;max-width:640px;height:auto;margin:0 auto}
+.clef{font-family:'Noto Music',serif;fill:currentColor}.tsig{font:600 22px var(--serif);fill:currentColor}.acc{fill:currentColor}.fg{fill:var(--goldD);font-family:var(--sans)}
+.nt.done{color:#9a968e}.nt.now{color:var(--goldD)}.nt.ok{color:var(--ok)}.nt.mid{color:#c79a2a}.nt.bad{color:var(--bad)}
+.cur{stroke:var(--gold);stroke-width:2;opacity:.6}
+.kbd{position:relative;height:clamp(110px,16vw,150px);margin:12px 0 6px;user-select:none;touch-action:none}
+.kbd button{position:absolute;top:0;border:1px solid #2a2a2a;cursor:pointer;padding:0;display:flex;align-items:flex-end;justify-content:center}
+.kw{height:100%;background:linear-gradient(#fff,#f1efe9);border-radius:0 0 5px 5px;z-index:1}
+.kw span{font-size:11px;color:#8a8780;margin-bottom:6px}
+.kb{height:62%;background:linear-gradient(#2b2b2b,#0b0b0b);border-radius:0 0 4px 4px;z-index:2;border-color:#000}
+.kbd .dn.kw{background:var(--gold2)}.kbd .dn.kb{background:var(--goldD)}
+.kbd .hl.kw{box-shadow:inset 0 -26px 0 rgba(201,162,76,.55)}.kbd .hl.kb{background:linear-gradient(#6b5524,#3d300f)}
+.kbd .ok.kw{background:#cfe6cf}.kbd .ok.kb{background:#2f5a2f}.kbd .bad.kw{background:#f1cfcb}.kbd .bad.kb{background:#6a2420}
+.inbar{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--lt2);margin-top:8px}.inbar b{color:#fff}
+/* тест */
+.q{border-top:1px solid var(--line);padding:16px 0}.q>p{font-weight:600;margin:0 0 10px}
+.q .o{display:block;width:100%;max-width:640px;text-align:left;background:var(--wht);border:1px solid var(--line);padding:11px 14px;margin:0 0 6px;cursor:pointer;font-size:14.5px}
+.q .o:hover{border-color:var(--gold)}.q .o.ok{background:#e8f1e6;border-color:var(--ok)}.q .o.bad{background:#f6e4e1;border-color:var(--bad)}
+.q .why{font-size:14px;color:var(--ink2);margin-top:8px;max-width:700px}
+.result{font:500 26px/1.2 var(--serif);text-transform:uppercase;margin:18px 0 6px}.result.ok{color:var(--ok)}.result.bad{color:var(--bad)}
+label.f{display:block;margin:0 0 14px;max-width:760px}label.f>span{display:block;font-size:12.5px;font-weight:600;color:var(--ink2);margin-bottom:5px}
+input[type=text],textarea,select{width:100%;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:0}
+textarea{resize:vertical;min-height:70px}
+.fbk{border:1px solid var(--line);border-left:2px solid var(--gold);padding:14px 16px;margin-top:14px;background:#fff;max-width:760px}.fbk>b{font:500 16px var(--serif);text-transform:uppercase;letter-spacing:.06em;color:var(--goldD)}
+.scale{display:flex;flex-wrap:wrap;border:1px solid var(--line);width:max-content;max-width:100%;background:#fff}
+.scale label{cursor:pointer;padding:9px 14px;font-size:13.5px}.scale label+label{border-left:1px solid var(--line)}.scale input{position:absolute;opacity:0}
+.scale label:has(input:checked){background:var(--gold2)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:16px 0}
+.kpis>div{padding:14px 16px}.kpis>div+div{border-left:1px solid var(--line)}
+.kpis b{display:block;font:300 44px/1 var(--serif);color:var(--goldD)}.kpis span{font-size:12.5px;color:var(--muted)}
+.alert{border:1px solid var(--bad);border-left:3px solid var(--bad);padding:14px 18px;margin:0 0 18px;background:#fff;max-width:860px}.alert b{color:var(--bad)}
+.dlist{list-style:none;padding:0;margin:10px 0 0;max-width:860px}.dlist li{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.dlist .dt{font:500 17px/1.3 var(--serif);color:var(--goldD)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#111;color:#fff;padding:12px 18px;font-size:14px;z-index:90;max-width:90vw;border-left:2px solid var(--gold)}
+.warnbar{background:var(--bad);color:#fff;padding:10px 20px;font-size:14px}
+footer{background:var(--blk);color:#6e6b65;font-size:12.5px;padding:28px 0 44px}footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.fab{position:fixed;right:20px;bottom:20px;z-index:40;background:var(--gold2);color:#1a1408;border:0;padding:14px 18px;font:600 13px var(--sans);cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.chat{position:fixed;right:20px;bottom:76px;z-index:41;width:min(420px,calc(100vw - 24px));height:min(620px,calc(100vh - 110px));background:var(--blk2);color:var(--lt);border:1px solid #333;display:flex;flex-direction:column;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.chat-h{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid #333}.chat-h b{font:500 18px var(--serif);text-transform:uppercase;letter-spacing:.06em}
+.chat-h button{background:transparent;border:0;color:var(--lt2);cursor:pointer;font-size:13px}
+.chat-log{flex:1;overflow:auto;padding:14px 16px;font-size:14px}.chat-log .m{margin:0 0 12px;padding:10px 12px;max-width:92%}.chat-log .u{background:#2a2a2a;margin-left:auto}.chat-log .a{background:#1d1d1d;border-left:2px solid var(--gold)}
+.chat-in{display:flex;border-top:1px solid #333}.chat-in textarea{flex:1;border:0;background:#0f0f0f;color:var(--lt);min-height:54px;resize:none}.chat-in button{background:var(--gold2);border:0;color:#1a1408;padding:0 16px;cursor:pointer;font-weight:600;font-size:12.5px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px;border-top:1px solid #333}.chips button{background:transparent;border:1px solid #444;color:var(--lt2);padding:6px 9px;font-size:12px;cursor:pointer}
+.md p{margin:0 0 8px}.md ul{margin:0 0 8px;padding-left:18px}
+.ob{max-width:760px;margin:0 auto;padding:56px 22px}
+.songs{display:grid;gap:8px;margin:10px 0 14px}.song{display:flex;gap:12px;align-items:center;border:1px solid var(--line);background:#fff;padding:12px 14px;cursor:pointer;text-align:left}
+.song[aria-pressed=true]{border-color:var(--gold);box-shadow:inset 3px 0 0 var(--gold)}.song b{font:500 18px/1.2 var(--serif);text-transform:uppercase}.song span{font-size:13px;color:var(--muted)}
+@media (max-width:900px){.hero{grid-template-columns:1fr}.hero .ph{min-height:300px}.cards{grid-template-columns:1fr 1fr}.lh{grid-template-columns:1fr}.lh .l{flex-direction:row;align-items:flex-end;gap:16px}.lh .big{font-size:60px}.kpis{grid-template-columns:1fr 1fr}.kpis>div:nth-child(3){border-left:0}}
+@media (max-width:600px){body{font-size:15px}.wrap{padding:0 14px}.brand span{display:none}.back{display:none}.hero .tx{padding:36px 18px}.nums{grid-template-columns:1fr;gap:14px}.strip{height:160px}.strip img{height:160px!important}.cards{grid-template-columns:1fr}.lh .r{padding:22px 16px}.ex{grid-template-columns:1fr}.dlist li{grid-template-columns:1fr}.secnav{top:60px}}
+.tr[data-trm].act{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="#home">Пианино <span>· нота за нотой</span></a><nav class="tnav" id="nav" aria-label="Разделы курса"></nav><a class="back" href="index.html">← Все курсы</a></div></header>
+<div id="storewarn"></div>
+<main id="app"></main>
+<footer><div class="wrap"><span>«Пианино» — курс проекта «Нота за нотой». Фото: Unsplash. Игра с пианино по MIDI обрабатывается только в этом браузере.</span><a href="index.html">Все курсы</a></div></footer>
+<button class="fab" id="fab" type="button" aria-expanded="false" aria-controls="chat">Куратор</button>
+<section class="chat" id="chat" hidden aria-label="ИИ-куратор"><div class="chat-h"><b>Куратор</b><span><button type="button" id="chatclr">Очистить</button> · <button type="button" id="chatx">Закрыть</button></span></div><div class="chat-log" id="chatlog" aria-live="polite"></div><div class="chips" id="chips"></div><form class="chat-in" id="chatf"><textarea id="chatin" placeholder="Спроси про урок, ноты, аккорды или свою песню" aria-label="Вопрос куратору"></textarea><button type="submit">Отпр.</button></form></section>
+<script>
+(()=>{"use strict";
+// ================= УТИЛИТЫ =================
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pad=n=>String(n).padStart(2,'0');
+const today=(d=new Date())=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const plural=(n,f)=>{const a=Math.abs(n)%100,b=a%10;return a>10&&a<20?f[2]:b>1&&b<5?f[1]:b===1?f[0]:f[2]};
+let TT=null;function toast(t){let e=$('.toast');if(!e){e=document.createElement('div');e.className='toast';e.setAttribute('role','status');document.body.appendChild(e)}e.textContent=t;e.hidden=false;clearTimeout(TT);TT=setTimeout(()=>e.hidden=true,3200)}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const median=a=>{if(!a.length)return NaN;const s=a.slice().sort((x,y)=>x-y),k=s.length>>1;return s.length%2?s[k]:(s[k-1]+s[k])/2};
+
+// ================= НОТЫ =================
+const NN=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+const NRU=['до','до-диез','ре','ре-диез','ми','фа','фа-диез','соль','соль-диез','ля','ля-диез','си'];
+const NRU7=['до','ре','ми','фа','соль','ля','си'];
+const nm=m=>NN[(m%12+12)%12]+(Math.floor(m/12)-1);
+const nmRu=m=>NRU[(m%12+12)%12];
+const isBlack=m=>[1,3,6,8,10].includes((m%12+12)%12);
+const mf=m=>440*Math.pow(2,(m-69)/12);
+const DIA=[0,0,1,1,2,3,3,4,4,5,5,6];// индекс белой клавиши внутри октавы
+const step=m=>Math.floor(m/12)*7+DIA[(m%12+12)%12];// диатонический номер
+const WHITE=[0,2,4,5,7,9,11];
+
+// ================= ЗВУК =================
+let AC=null,OUT=null;
+function actx(){if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C();const comp=AC.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=3;OUT=AC.createGain();OUT.gain.value=.8;OUT.connect(comp);comp.connect(AC.destination)}if(AC.state==='suspended')AC.resume();return AC}
+const now=()=>actx().currentTime+.03;
+function piano(m,t,dur=1.2,vol=.42){const a=actx();if(!a)return;const f=mf(m),g=a.createGain(),dec=Math.max(.7,3.2-(m-40)*.045);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.005);g.gain.setTargetAtTime(vol*.28,t+.01,dec*.18);g.gain.setTargetAtTime(0,t+Math.min(dur,dec),.12);g.connect(OUT);
+  [1,2,3,4,5,6].forEach(n=>{const o=a.createOscillator(),og=a.createGain();o.type='sine';o.frequency.value=f*n*Math.sqrt(1+.0004*n*n);og.gain.setValueAtTime(.55/Math.pow(n,1.3),t);og.gain.setTargetAtTime(0,t+.01,dec/(n*.9));o.connect(og);og.connect(g);o.start(t);o.stop(t+Math.min(dur,dec)+.7)})}
+function click(t,acc){const a=actx();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.frequency.value=acc?1600:1050;g.gain.setValueAtTime(.22,t);g.gain.exponentialRampToValueAtTime(.001,t+.05);o.connect(g);g.connect(OUT);o.start(t);o.stop(t+.06)}
+function droneOn(ms){const a=actx();if(!a)return ()=>{};const g=a.createGain();g.gain.setValueAtTime(0,a.currentTime);g.gain.linearRampToValueAtTime(.1,a.currentTime+.5);g.connect(OUT);
+  const os=ms.map((m,i)=>{const o=a.createOscillator();o.type='triangle';o.frequency.value=mf(m);const lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=800;const og=a.createGain();og.gain.value=i?.35:.8;o.connect(lp);lp.connect(og);og.connect(g);o.start();return o});
+  return ()=>{const t=a.currentTime;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+.4);os.forEach(o=>o.stop(t+.45))}}
+
+// ================= ВВОД: MIDI + экран + клавиатура компьютера =================
+const KB={cbs:new Set(),midi:'off',err:'',inputs:[],down:new Set(),
+  on(cb){this.cbs.add(cb);return ()=>this.cbs.delete(cb)},
+  emit(e){if(e.type==='on'){this.down.add(e.note);if(e.src!=='midi'&&S.sound!==false)piano(e.note,now(),1.4,.35*(e.vel||90)/100);else if(e.src==='midi'&&S.midiSound)piano(e.note,now(),1.4,.35*(e.vel||90)/100)}else this.down.delete(e.note);
+    this.cbs.forEach(cb=>{try{cb(e)}catch(x){}});$$('.kbd [data-n="'+e.note+'"]').forEach(k=>k.classList.toggle('dn',e.type==='on'))},
+  async connect(){if(this.midi==='on')return true;try{if(!navigator.requestMIDIAccess)throw {name:'NotSupported'};const acc=await navigator.requestMIDIAccess();this.acc=acc;const bind=()=>{this.inputs=[];acc.inputs.forEach(i=>{this.inputs.push(i.name);i.onmidimessage=ev=>this.msg(ev)});};bind();acc.onstatechange=()=>{bind();midiStatus()};this.midi='on';midiStatus();return true}
+    catch(e){this.midi='off';this.err=e&&e.name||'Error';midiStatus();return false}},
+  msg(ev){const [s,n,v]=ev.data,c=s&0xf0,t=performance.now();if(c===0x90&&v>0)this.emit({type:'on',note:n,vel:v,t,src:'midi'});else if(c===0x80||(c===0x90&&v===0))this.emit({type:'off',note:n,t,src:'midi'})}};
+function midiStatus(){$$('.midist').forEach(e=>{e.innerHTML=KB.midi==='on'?(KB.inputs.length?`<b>Пианино подключено:</b> ${esc(KB.inputs.join(', '))}`:'MIDI включён, но пианино не видно — проверь кабель USB и включи пианино'):(KB.err?midiErr():'')})}
+function midiErr(){const e=KB.err;if(e==='NotSupported')return 'Этот браузер не поддерживает MIDI. Подойдут Chrome, Edge или Firefox на компьютере или Android. Играй на экранной клавиатуре или клавишах компьютера.';if(e==='SecurityError'||e==='NotAllowedError')return 'Доступ к MIDI не дан. Внутри Claude он обычно недоступен — открой курс в браузере: kirius-cloud.github.io/podbor/pianino.html.';return 'MIDI сейчас недоступен. Экранная клавиатура работает.'}
+const PCKEYS={KeyA:0,KeyW:1,KeyS:2,KeyE:3,KeyD:4,KeyF:5,KeyT:6,KeyG:7,KeyY:8,KeyH:9,KeyU:10,KeyJ:11,KeyK:12,KeyO:13,KeyL:14,KeyP:15,Semicolon:16};
+let PCBASE=60;
+document.addEventListener('keydown',e=>{if(e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;const tg=e.target;if(tg&&(tg.tagName==='INPUT'||tg.tagName==='TEXTAREA'||tg.tagName==='SELECT'||tg.isContentEditable))return;if(!$('.kbd'))return;
+  if(e.code==='KeyZ'){PCBASE=Math.max(36,PCBASE-12);toast('Клавиши компьютера: октава от '+nm(PCBASE));return}if(e.code==='KeyX'){PCBASE=Math.min(84,PCBASE+12);toast('Клавиши компьютера: октава от '+nm(PCBASE));return}
+  if(e.code==='Space'&&window.TAPHANDLER){e.preventDefault();window.TAPHANDLER(performance.now());return}
+  if(e.code in PCKEYS){e.preventDefault();actx();KB.emit({type:'on',note:PCBASE+PCKEYS[e.code],vel:90,t:performance.now(),src:'pc'})}});
+document.addEventListener('keyup',e=>{if(e.code in PCKEYS&&$('.kbd'))KB.emit({type:'off',note:PCBASE+PCKEYS[e.code],t:performance.now(),src:'pc'})});
+
+// экранная клавиатура
+function kbdHTML(lo=48,hi=72,o={}){const whites=[];for(let m=lo;m<=hi;m++)if(!isBlack(m))whites.push(m);const W=100/whites.length;let s=`<div class="kbd" style="--w:${W}%">`;
+  whites.forEach((m,i)=>{s+=`<button type="button" class="kw" data-n="${m}" style="left:${i*W}%;width:${W}%" aria-label="${nmRu(m)} ${nm(m)}">${o.labels==='all'||o.labels==='c'&&m%12===0?`<span>${o.ru?NRU7[DIA[m%12]]:nm(m)}</span>`:''}</button>`});
+  for(let m=lo;m<=hi;m++)if(isBlack(m)){const wi=whites.indexOf(m-1);if(wi<0)continue;s+=`<button type="button" class="kb" data-n="${m}" style="left:${(wi+1)*W-W*.32}%;width:${W*.64}%" aria-label="${nmRu(m)}"></button>`}
+  return s+'</div>'}
+function bindKbd(el){$$('.kbd button',el).forEach(b=>{const n=+b.dataset.n;b.onpointerdown=e=>{e.preventDefault();actx();KB.emit({type:'on',note:n,vel:90,t:performance.now(),src:'screen'})};const up=()=>{if(KB.down.has(n))KB.emit({type:'off',note:n,t:performance.now(),src:'screen'})};b.onpointerup=up;b.onpointerleave=up})}
+function markKeys(el,map){$$('.kbd button',el).forEach(b=>{b.classList.remove('hl','ok','bad');const c=map[b.dataset.n];if(c)b.classList.add(c)})}
+
+// ================= НОТОНОСЕЦ (SVG) =================
+// clef: 'g' | 'f' | 'grand'. notes: [{m, dur:'q'|'h'|'w'|'e', x, cls, rest}]
+const G=10;// расстояние между линейками
+function staffY(clef,m,top){// y центра ноты
+  if(clef==='g'){const bottom=top+4*G;return bottom-(step(m)-step(64))*G/2}
+  const bottom=top+4*G;return bottom-(step(m)-step(43))*G/2}
+function staffSVG(o){const W=o.w||520,cl=o.clef||'g',grand=cl==='grand',tTop=30,bTop=grand?tTop+4*G+50:tTop,H=(grand?bTop:tTop)+4*G+40;let s=`<svg class="staff" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label||'Нотная запись')}">`;
+  const lines=top=>{let r='';for(let i=0;i<5;i++)r+=`<line x1="10" x2="${W-10}" y1="${top+i*G}" y2="${top+i*G}" stroke="currentColor" stroke-width="1"/>`;return r};
+  if(cl!=='f'){s+=lines(tTop)+`<text x="14" y="${tTop+3.15*G}" class="clef" font-size="${4.6*G}">𝄞</text>`}
+  if(cl==='f'||grand){s+=lines(bTop)+`<text x="16" y="${bTop+2.05*G}" class="clef" font-size="${3.4*G}">𝄢</text>`}
+  if(grand)s+=`<line x1="10" x2="10" y1="${tTop}" y2="${bTop+4*G}" stroke="currentColor" stroke-width="1.5"/>`;
+  if(o.time)s+=`<text x="${grand?58:56}" y="${tTop+1.9*G}" class="tsig">${o.time[0]}</text><text x="${grand?58:56}" y="${tTop+3.9*G}" class="tsig">${o.time[1]}</text>`;
+  if(o.bars)o.bars.forEach(x=>s+=`<line x1="${x}" x2="${x}" y1="${tTop}" y2="${(grand?bTop:tTop)+4*G}" stroke="currentColor" stroke-width="1"/>`);
+  (o.notes||[]).forEach(n=>{const useBass=grand?(n.clef==='f'||(!n.clef&&n.m<60)):cl==='f';const top=useBass?bTop:tTop,c=useBass?'f':'g',x=n.x;
+    if(n.rest){const g={q:'𝄽',h:'𝄼',w:'𝄻',e:'𝄾'}[n.dur];s+=`<text x="${x-6}" y="${top+(n.dur==='w'?1.05:n.dur==='h'?2:2.6)*G}" class="clef ${n.cls||''}" font-size="${3*G}">${g}</text>`;return}
+    const y=staffY(c,n.m,top),bot=top+4*G;
+    for(let ly=bot+G;ly<=y+.1;ly+=G)s+=`<line x1="${x-11}" x2="${x+11}" y1="${ly}" y2="${ly}" stroke="currentColor"/>`;
+    for(let ly=top-G;ly>=y-.1;ly-=G)s+=`<line x1="${x-11}" x2="${x+11}" y1="${ly}" y2="${ly}" stroke="currentColor"/>`;
+    const open=n.dur==='h'||n.dur==='w';s+=`<g class="nt ${n.cls||''}" data-i="${n.i??''}"><ellipse cx="${x}" cy="${y}" rx="6.2" ry="4.4" transform="rotate(-20 ${x} ${y})" ${open?'fill="none" stroke="currentColor" stroke-width="1.8"':'fill="currentColor"'}/>`;
+    if(isBlack(n.m))s+=`<text x="${x-19}" y="${y+5}" font-size="15" class="acc">♯</text>`;
+    if(n.dur!=='w'&&!n.nostem){const up=y>top+2*G;s+=up?`<line x1="${x+5.6}" x2="${x+5.6}" y1="${y}" y2="${y-3.3*G}" stroke="currentColor" stroke-width="1.3"/>`:`<line x1="${x-5.6}" x2="${x-5.6}" y1="${y}" y2="${y+3.3*G}" stroke="currentColor" stroke-width="1.3"/>`;
+      if(n.dur==='e'&&!n.beam)s+=up?`<path d="M${x+5.6} ${y-3.3*G} q8 8 4 16" fill="none" stroke="currentColor" stroke-width="1.5"/>`:''}
+    if(n.fing)s+=`<text x="${x-3}" y="${top-14}" font-size="11" class="fg">${n.fing}</text>`;
+    s+='</g>'});
+  (o.beams||[]).forEach(([x1,x2,y])=>s+=`<line x1="${x1+5.6}" x2="${x2+5.6}" y1="${y}" y2="${y}" stroke="currentColor" stroke-width="4"/>`);
+  if(o.cursor!=null)s+=`<line class="cur" x1="${o.cursor}" x2="${o.cursor}" y1="${tTop-14}" y2="${(grand?bTop:tTop)+4*G+14}"/>`;
+  return s+'</svg>'}
+
+// ================= СТАТИСТИКА =================
+function stat(id,l,ok){const k=id+':'+l,s=S.stats[k]||(S.stats[k]={ok:0,n:0,last:[],pass:[]});s.n++;if(ok)s.ok++;s.last.push(ok?1:0);if(s.last.length>20)s.last.shift();s.pass=s.pass||[];
+  const d=today();S.dayAcc=S.dayAcc||{};const da=S.dayAcc[d]||(S.dayAcc[d]={ok:0,n:0});da.n++;if(ok)da.ok++;
+  const avg=s.last.reduce((a,b)=>a+b,0)/s.last.length;if(s.last.length>=10&&avg>=.9&&!s.pass.includes(d)){s.pass.push(d);toast(s.pass.length>=2?'Уровень освоен — два зачётных дня!':'Зачётный день 1 из 2 — повтори в другой день')}save()}
+const passDays=(id,l)=>((S.stats[id+':'+l]||{}).pass||[]).length;
+const mastered=(id,l)=>passDays(id,l)>=2;
+function lastPct(id,l){const s=S.stats[id+':'+l];if(!s||!s.last.length)return null;return {p:Math.round(100*s.last.reduce((a,b)=>a+b,0)/s.last.length),n:s.last.length}}
+function scoreText(id,l,ses){const lp=lastPct(id,l);return `сессия ${ses.ok}/${ses.n}${lp?` · ${lp.p}% из последних ${lp.n}`:''}${mastered(id,l)?' · освоено':passDays(id,l)?' · зачётный день 1 из 2':''}`}
+function head(T,id,lvl,o){return `<div class="tr-h"><h4>${esc(T.title)}</h4><span class="tr-sc"></span></div><p class="tr-d">${T.desc}</p>${!o.fixed&&T.levels.length>1?`<div class="lvls" role="group" aria-label="Уровень">${T.levels.map((x,i)=>`<button type="button" data-l="${i}" aria-pressed="${i===lvl}">${i+1}. ${esc(x)}${mastered(id,i)?' ✓':''}</button>`).join('')}</div>`:''}`}
+function bindLevels(el,id,cb){$$('.lvls button',el).forEach(b=>b.onclick=()=>{const l=+b.dataset.l;S.trLvl[id]=l;save();cb(l)})}
+const inputBar=()=>`<div class="inbar"><span class="midist"></span><button type="button" class="lnk" data-a="midi">Подключить пианино (USB/MIDI)</button></div>`;
+function bindInput(el){const b=$('[data-a=midi]',el);if(b){b.hidden=KB.midi==='on';b.onclick=async()=>{actx();await KB.connect();$$('[data-a=midi]').forEach(x=>x.hidden=KB.midi==='on')}}midiStatus()}
+
+// ================= ТРЕНАЖЁРЫ =================
+const TR={
+ keys:{title:'Найди клавишу',levels:['Все «до»','Белые клавиши','С чёрными'],desc:'Нажми названную клавишу — на пианино, на экранной клавиатуре или клавишами компьютера (A S D F G H J — белые, W E T Y U — чёрные, Z/X — сдвиг октавы). Октава не важна.'},
+ notes:{title:'Флеш-ноты',levels:['Скрипичные якоря','Шаги от якорей','Басовые якоря','Большой нотоносец','Добавочные линейки'],pools:[[60,67,72],[60,62,64,65,67,69,71,72],[48,53,60],[48,50,52,53,55,57,59,60,62,64,65,67,69,71,72],[43,45,47,48,72,74,76,77,79,81]],clefs:['g','g','f','grand','grand'],
+  desc:'На нотоносце нота — нажми её клавишу в нужной октаве. Ответ засчитывается быстро и точно. Ошибочные ноты возвращаются чаще.'},
+ tap:{title:'Ритм-тапалка',levels:['Четверти и половинки','+ восьмые','+ паузы','Размер 3/4'],desc:'Сначала 4 щелчка отсчёта, потом стучи ритм такта: пробел, кнопка «Стук» или любая клавиша пианино. Считай вслух «раз-и, два-и» и отстукивай ногой доли.'},
+ wait:{title:'Режим ожидания',levels:['Позиция до, правая','Позиция до, левая','Шаги и скачки'],desc:'Курсор ждёт, пока нажмёшь верную клавишу. Не торопись — это разучивание, а не чтение с листа. Через 3 секунды без ответа клавиша подсветится.'},
+ ear:{title:'Найди на слух',levels:['до · ми · соль','Позиция до (5 нот)','Белые клавиши октавы'],desc:'Звучит «до», потом загадочная нота. Найди её на клавиатуре — сначала напой, потом ищи. Это тренирует подбор.'},
+ black:{title:'Импровизация на чёрных',levels:['Свободно','Вопрос — ответ'],desc:'Гудит бас, а ты играешь что угодно только на чёрных клавишах — фальшивых нот здесь нет. Это пентатоника. Слушай, повторяй мотивы, меняй ритм.'}
+};
+function mountTrainer(el,id,o={}){const T=TR[id];if(!T)return;let lvl=o.level??(S.trLvl[id]??0);if(lvl>=T.levels.length)lvl=0;const ses={ok:0,n:0};el.className='tr';el.dataset.tr=id;
+  ({keys:mKeys,notes:mNotes,tap:mTap,wait:mWait,ear:mEar,black:mBlack})[id](el,id,o,lvl,ses)}
+function frame(el,id,o,lvl,ses,body,kb){const T=TR[id];el.innerHTML=head(T,id,lvl,o)+body+(kb?kbdHTML(kb[0],kb[1],kb[2]||{}):'')+inputBar();$('.tr-sc',el).textContent=scoreText(id,lvl,ses);bindLevels(el,id,l=>{el._off&&el._off();mountTrainer(el,id,Object.assign({},o,{level:l}))});bindKbd(el);bindInput(el)}
+function activeTr(){let a=KB.active;if(a&&document.body.contains(a))return a;const els=$$('[data-trm]');if(!els.length)return null;const cy=innerHeight/2;let best=null,bd=1e9;els.forEach(x=>{const r=x.getBoundingClientRect(),d=r.top<=cy&&r.bottom>=cy?0:Math.min(Math.abs(r.top-cy),Math.abs(r.bottom-cy));if(d<bd){bd=d;best=x}});return best}
+function setActive(el){if(KB.active===el)return;KB.active=el;$$('[data-trm]').forEach(x=>x.classList.toggle('act',x===el))}
+function listen(el,cb){el._off&&el._off();el.setAttribute('data-trm','');if(!el._actb){el._actb=1;el.addEventListener('pointerdown',()=>setActive(el),true);el.addEventListener('focusin',()=>setActive(el))}
+  const off=KB.on(e=>{if(!document.body.contains(el)){off();return}const a=activeTr();if(a&&a!==el)return;if(!KB.active||!document.body.contains(KB.active))setActive(el);cb(e)});el._off=off}
+const upd=(el,id,lvl,ses)=>{const s=$('.tr-sc',el);if(s)s.textContent=scoreText(id,lvl,ses)};
+
+function mKeys(el,id,o,lvl,ses){let q=null,t0=0,tries=0;frame(el,id,o,lvl,ses,`<div class="qbig" aria-live="polite"></div><div class="fb"></div>`,[48,72,{labels:lvl===0?'none':'c'}]);
+  const pool=lvl===0?[0]:lvl===1?WHITE:[0,1,2,3,4,5,6,7,8,9,10,11];
+  const next=()=>{let p;do{p=pick(pool)}while(pool.length>1&&p===q);q=p;tries=0;t0=performance.now();$('.qbig',el).innerHTML=`Нажми <b>${NRU[q]}</b> <span class="muted">(${NN[q]})</span>`;$('.fb',el).textContent='';markKeys(el,{})};
+  listen(el,e=>{if(e.type!=='on'||q==null)return;const ok=(e.note%12)===q;const dt=(performance.now()-t0)/1000;
+    if(ok){if(tries===0){ses.n++;ses.ok++;stat(id,lvl,true)}$('.fb',el).innerHTML=`<b>Да!</b> ${nmRu(e.note)} — ${nm(e.note)} · ${dt.toFixed(1)} с`;markKeys(el,{[e.note]:'ok'});setTimeout(next,700)}
+    else{if(tries===0){ses.n++;stat(id,lvl,false)}tries++;$('.fb',el).innerHTML=`Это ${nmRu(e.note)}. Ищи ${NRU[q]}${q===0?': левее двух чёрных клавиш':''}.`;markKeys(el,{[e.note]:'bad'})}upd(el,id,lvl,ses)});next()}
+
+function mNotes(el,id,o,lvl,ses){const T=TR[id],pool=T.pools[lvl],clef=T.clefs[lvl];let q=null,t0=0,tries=0;S.leit=S.leit||{};const Lk=lvl+':';
+  const kb=clef==='f'?[36,60]:clef==='grand'&&lvl===4?[41,84]:clef==='grand'?[48,72]:[55,79];
+  frame(el,id,o,lvl,ses,`<div class="stbox"></div><div class="fb" aria-live="polite"></div><p class="muted small rt"></p>`,[kb[0],kb[1],{labels:'c'}]);
+  const times=[];
+  const next=()=>{const w=pool.map(m=>1+3*(S.leit[Lk+m]||0));let r=Math.random()*w.reduce((a,b)=>a+b,0),m=pool[0];for(let i=0;i<pool.length;i++){r-=w[i];if(r<=0){m=pool[i];break}}if(m===q&&pool.length>1)m=pool[(pool.indexOf(m)+1)%pool.length];q=m;tries=0;t0=performance.now();
+    $('.stbox',el).innerHTML=staffSVG({clef,w:300,notes:[{m:q,dur:'w',x:190}],label:'Какая это нота?'});$('.fb',el).textContent='';markKeys(el,{})};
+  listen(el,e=>{if(e.type!=='on'||q==null)return;const ok=e.note===q,octOk=e.note%12===q%12,dt=(performance.now()-t0)/1000;
+    if(ok){if(tries===0){ses.n++;ses.ok++;stat(id,lvl,true);times.push(dt);if(times.length>20)times.shift();S.leit[Lk+q]=Math.max(0,(S.leit[Lk+q]||0)-1);save()}
+      $('.fb',el).innerHTML=`<b>${nmRu(q)} (${nm(q)})</b> · ${dt.toFixed(1)} с`;markKeys(el,{[q]:'ok'});const md=median(times);$('.rt',el).textContent=times.length>=5?`Медиана времени ответа: ${md.toFixed(1)} с (цель — меньше 1,5 с, потом меньше 1 с)`:'';setTimeout(next,650)}
+    else{if(tries===0){ses.n++;stat(id,lvl,false);S.leit[Lk+q]=Math.min(4,(S.leit[Lk+q]||0)+2);save()}tries++;$('.fb',el).innerHTML=octOk?`Нота верная, но октава другая — ищи ${nm(q)}.`:`Это ${nmRu(e.note)}. Подсказка: ${hintFor(q,clef)}`;markKeys(el,{[e.note]:'bad'});if(tries>=2)markKeys(el,{[e.note]:'bad',[q]:'hl'})}upd(el,id,lvl,ses)});next()}
+function hintFor(m,clef){const anc=m<60?[[48,'C3 — вторая линейка между басовым и скрипичным'],[53,'F3 — между точками басового ключа'],[60,'C4 — «до» на добавочной линейке']]:[[60,'C4 — на добавочной линейке под скрипичным'],[67,'G4 — вторая линейка, вокруг неё завиток ключа'],[72,'C5 — третий промежуток']];let b=anc[0];anc.forEach(a=>{if(Math.abs(a[0]-m)<Math.abs(b[0]-m))b=a});const d=step(m)-step(b[0]);return d===0?b[1]:`от якоря ${b[1].split(' —')[0]} ${d>0?'вверх':'вниз'} на ${Math.abs(d)} ${plural(Math.abs(d),['шаг','шага','шагов'])}`}
+
+// ритм
+const RPAT=[[['q','q','q','q'],['h','h'],['q','q','h'],['h','q','q'],['w'],['q','h','q']],[['e','e','q','q','q'],['q','e','e','q','q'],['e','e','e','e','h'],['q','q','e','e','q'],['h','e','e','q']],[['q','qr','q','q'],['q','q','hr'],['e','e','qr','q','q'],['hr','q','q'],['q','er','e','q','q']],[['q','q','q'],['h','q'],['q','h'],['e','e','q','q'],['q','e','e','q']]];
+const DUR={w:4,h:2,q:1,e:.5};
+function mTap(el,id,o,lvl,ses){let pat=null,run=false,taps=[];const beats=lvl===3?3:4;S.bpm=S.bpm||72;
+  frame(el,id,o,lvl,ses,`<div class="stbox"></div><div class="row"><button class="btn small" type="button" data-a="go">▶ Отсчёт и стук</button><button class="btn small ghost" type="button" data-a="tap">Стук</button><label class="muted small">Темп <input type="range" min="50" max="110" step="2" value="${S.bpm}" data-a="bpm" style="vertical-align:middle"> <span class="bv">${S.bpm}</span></label><button class="btn small ghost" type="button" data-a="hear">▶ Послушать ритм</button></div><div class="fb" aria-live="polite"></div>`,null);
+  const draw=(res)=>{let x=95;const ns=[],beams=[];pat.forEach((d,k)=>{const r=d.endsWith('r'),du=d[0];ns.push({m:69,dur:du,x,rest:r,cls:res&&res[k]?res[k]:''});x+=DUR[du]*70});
+    for(let k=0;k<pat.length-1;k++){if(pat[k]==='e'&&pat[k+1]==='e'&&!ns[k].beam){ns[k].beam=ns[k+1].beam=1;beams.push([ns[k].x,ns[k+1].x,staffY('g',69,30)-3.3*G])}}
+    $('.stbox',el).innerHTML=staffSVG({clef:'g',w:Math.max(360,x+20),time:[beats,4],notes:ns,beams,label:'Ритм такта'})};
+  const newPat=()=>{pat=pick(RPAT[lvl]);draw()};newPat();
+  $('[data-a=bpm]',el).oninput=e=>{S.bpm=+e.target.value;$('.bv',el).textContent=S.bpm;save()};
+  $('[data-a=hear]',el).onclick=()=>{if(!actx())return;const b=60/S.bpm;let t=now();for(let i=0;i<beats;i++)click(t+i*b,i===0);t+=beats*b;pat.forEach(d=>{if(!d.endsWith('r'))piano(71,t,.25);t+=DUR[d[0]]*b})};
+  const tap=t=>{if(run)taps.push(t)};$('[data-a=tap]',el).onpointerdown=()=>tap(performance.now());window.TAPHANDLER=tap;listen(el,e=>{if(e.type==='on')tap(e.t)});
+  $('[data-a=go]',el).onclick=async()=>{if(run||!actx())return;run=true;taps=[];draw();const b=60/S.bpm,t0=now();for(let i=0;i<beats*2;i++)click(t0+i*b,i%beats===0);
+    const perfStart=performance.now()+(t0-AC.currentTime)*1000+beats*b*1000;$('.fb',el).innerHTML='<span class="muted">Раз, два, три, четыре… стучи со второго такта!</span>';
+    await sleep((t0-AC.currentTime)*1000+beats*2*b*1000+500);run=false;
+    taps=taps.filter(x=>x>perfStart-Math.max(200,b*250));let pos=0;const exp=[];pat.forEach(d=>{if(!d.endsWith('r'))exp.push(perfStart+pos*b*1000);pos+=DUR[d[0]]});
+    const used=new Set(),res=[];let good=0,okc=0;const offs=[];
+    exp.forEach(et=>{let bi=-1,bd=1e9;taps.forEach((tt,j)=>{if(used.has(j))return;const d=Math.abs(tt-et);if(d<bd){bd=d;bi=j}});const win=Math.max(100,b*1000*.12),win2=Math.max(200,b*1000*.25);
+      if(bi>=0&&bd<=win2){used.add(bi);offs.push(taps[bi]-et);if(bd<=win){good++;res.push('ok')}else{okc++;res.push('mid')}}else res.push('bad')});
+    const extra=taps.length-used.size;let ri=0;const marks=pat.map(d=>d.endsWith('r')?null:res[ri++]);draw(marks);
+    const score=(good+okc*.5)/exp.length,ok=score>=.85&&extra<=1;ses.n++;if(ok)ses.ok++;stat(id,lvl,ok);upd(el,id,lvl,ses);const mo=offs.length?median(offs):0;
+    $('.fb',el).innerHTML=`<div class="big-res">${ok?'Ровно':'Ещё раз'}</div>Точно: ${good}, почти: ${okc}, мимо: ${exp.length-good-okc}${extra>0?`, лишних ударов: ${extra}`:''}. ${Math.abs(mo)>40?(mo>0?'Ты в среднем запаздываешь — считай вслух и стучи ногой.':'Ты в среднем спешишь — дослушивай длинные ноты.'):''} <button class="lnk" type="button" data-a="nx">Новый ритм →</button>`;$('[data-a=nx]',el).onclick=newPat}}
+
+// режим ожидания
+const WMEL=[[[60,62,64,65,67],[67,65,64,62,60],[60,62,64,62,60],[64,65,67,65,64,62,60],[60,64,62,65,64,62,60],[67,67,65,65,64,64,62,62,60]],[[48,50,52,53,55],[55,53,52,50,48],[48,50,52,50,48],[52,53,55,53,52,50,48],[55,55,53,53,52,52,50]],[[60,64,67,64,60],[60,62,64,67,65,64,62,60],[67,64,65,62,64,60],[60,65,64,62,67,60],[64,60,62,67,65,64]]];
+function mWait(el,id,o,lvl,ses){let mel=null,i=0,errs=0,ht=null;const clef=lvl===1?'f':'g';
+  frame(el,id,o,lvl,ses,`<div class="stbox"></div><div class="row"><button class="btn small ghost" type="button" data-a="nx">Новая мелодия</button><button class="btn small ghost" type="button" data-a="hear">▶ Как звучит</button></div><div class="fb" aria-live="polite"></div>`,lvl===1?[43,60,{labels:'c'}]:[55,79,{labels:'c'}]);
+  const draw=()=>{const ns=mel.map((m,k)=>({m,dur:'q',x:80+k*44,cls:k<i?'done':k===i?'now':'',fing:lvl===1?({48:5,50:4,52:3,53:2,55:1}[m]||''):lvl===0?({60:1,62:2,64:3,65:4,67:5}[m]||''):''}));$('.stbox',el).innerHTML=staffSVG({clef,w:Math.max(360,100+mel.length*44),notes:ns,cursor:80+i*44,label:'Мелодия'})};
+  const hint=()=>{clearTimeout(ht);ht=setTimeout(()=>{if(i<mel.length&&document.body.contains(el))markKeys(el,{[mel[i]]:'hl'})},3000)};
+  const nw=()=>{mel=pick(WMEL[lvl]);i=0;errs=0;draw();$('.fb',el).textContent='Играй ноту под курсором.';markKeys(el,{});hint()};
+  $('[data-a=nx]',el).onclick=nw;$('[data-a=hear]',el).onclick=()=>{if(!actx())return;const t=now();mel.forEach((m,k)=>piano(m,t+k*.5,.5))};
+  listen(el,e=>{if(e.type!=='on'||!mel||i>=mel.length)return;if(e.note===mel[i]){i++;markKeys(el,{});draw();if(i>=mel.length){clearTimeout(ht);const ok=errs===0;ses.n++;if(ok)ses.ok++;stat(id,lvl,ok);upd(el,id,lvl,ses);$('.fb',el).innerHTML=`<div class="big-res">${ok?'Чисто!':'Готово'}</div>${ok?'Без ошибок — засчитано как чистая попытка. Правило: три чистых подряд, потом следующая.':`Ошибок: ${errs}. Найди место ошибки, сыграй его медленно и ещё раз всю мелодию.`} <button class="lnk" type="button" data-a="again">Ещё раз эту</button>`;$('[data-a=again]',el).onclick=()=>{i=0;errs=0;draw();hint()}}else hint()}
+    else{errs++;markKeys(el,{[e.note]:'bad'});$('.fb',el).innerHTML=`Нужна ${nmRu(mel[i])} (${nm(mel[i])}), а нажата ${nmRu(e.note)}.`}});nw()}
+
+function mEar(el,id,o,lvl,ses){const pool=lvl===0?[60,64,67]:lvl===1?[60,62,64,65,67]:[60,62,64,65,67,69,71,72];let q=null,tries=0;
+  frame(el,id,o,lvl,ses,`<div class="row"><button class="btn small" type="button" data-a="go">▶ Загадка</button><button class="btn small ghost" type="button" data-a="rep">Повторить</button></div><div class="fb" aria-live="polite"></div>`,[55,77,{labels:'c'}]);
+  const play=()=>{if(!actx())return;const t=now();piano(60,t,.8);piano(q,t+1,1.1)};
+  $('[data-a=go]',el).onclick=()=>{let m;do{m=pick(pool)}while(m===q&&pool.length>1);q=m;tries=0;play();$('.fb',el).innerHTML='<span class="muted">Сначала «до», потом загадка. Напой её — и найди.</span>';markKeys(el,{})};$('[data-a=rep]',el).onclick=()=>q&&play();
+  listen(el,e=>{if(e.type!=='on'||q==null)return;const ok=e.note%12===q%12;if(tries===0){ses.n++;if(ok)ses.ok++;stat(id,lvl,ok);upd(el,id,lvl,ses)}tries++;
+    if(ok){$('.fb',el).innerHTML=`<b>Да — ${nmRu(q)}!</b> ${tries>1?'Со '+tries+'-й попытки.':'С первой попытки.'}`;markKeys(el,{[e.note]:'ok'});q=null}else{$('.fb',el).innerHTML=`${e.note%12>q%12?'Выше, чем нужно — спустись':'Ниже, чем нужно — поднимись'}.`;markKeys(el,{[e.note]:'bad'})}})}
+
+function mBlack(el,id,o,lvl,ses){let stop=null,iv=null;frame(el,id,o,lvl,ses,`<div class="row"><button class="btn small" type="button" data-a="go">▶ Включить бас</button><span class="muted small">${lvl===1?'Тренажёр играет мотив из 3–4 нот — повтори его, потом измени конец.':'Играй только на чёрных. Начни с медленных нот, потом добавь ритм.'}</span></div><div class="fb"></div>`,[54,78,{labels:'none'}]);
+  markKeys(el,Object.fromEntries([...Array(25)].map((_,k)=>54+k).filter(isBlack).map(m=>[m,'hl'])));
+  $('[data-a=go]',el).onclick=e=>{if(stop){stop();stop=null;clearInterval(iv);e.target.textContent='▶ Включить бас';return}if(!actx())return;stop=droneOn([42,49]);e.target.textContent='■ Выключить бас';ses.n++;
+    if(lvl===1){const mot=()=>{if(!document.body.contains(el)){stop&&stop();clearInterval(iv);return}const bl=[66,68,70,73,75];const t=now();const m=[pick(bl),pick(bl),pick(bl)];m.forEach((x,k)=>piano(x,t+k*.4,.38));$('.fb',el).innerHTML=`<span class="muted">Мотив: ${m.map(nmRu).join(' – ')}. Твоя очередь!</span>`};mot();iv=setInterval(mot,6000)}};
+  listen(el,e=>{});const obs=new MutationObserver(()=>{if(!document.body.contains(el)){stop&&stop();clearInterval(iv);obs.disconnect()}});obs.observe(document.body,{childList:true,subtree:true})}
+// ================= КОНТЕНТ КУРСА «ПИАНИНО» =================
+const SONGS=[
+ {id:'na-krayu',t:'На краю',a:'Король и Шут — TODD',why:'Энергичный аккомпанемент на нескольких аккордах — для игры и пения.'},
+ {id:'vlastelin',t:'Властелин Ничего',a:'«Последнее испытание»',why:'Драматичная баллада — хороша для фортепианной фактуры.'},
+ {id:'belle',t:'Belle',a:'Notre-Dame de Paris',why:'Красивая гармония и мелодия — удобна для лид-шита.'},
+ {id:'temps',t:'Le temps des cathédrales',a:'Notre-Dame de Paris',why:'Широкие аккорды и сильный припев.'},
+ {id:'imagine',t:'Natural',a:'Imagine Dragons',why:'Ритмичная поп-рок фактура, мало аккордов.'},
+ {id:'muse',t:'Resistance',a:'Muse',why:'У Muse много фортепиано — хорошая цель на финал.'}];
+const EV={s:'<span class="ev s">исследования</span>',e:'<span class="ev e">опыт педагогов</span>'};
+const ICN={note:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 18.5a3 3 0 1 1-2-2.83V5l11-2v11.5a3 3 0 1 1-2-2.83V7.2L9 8.5z"/></svg>'};
+const STOPH=`<ul><li>боль, которая не проходит после игры;</li><li>онемение или покалывание в пальцах;</li><li>рука «не слушается», слабость;</li><li>боль ночью или утром.</li></ul>`;
+const COURSE=[
+{n:1,title:'Клавиатура, посадка, первый звук',sub:'Настройка и безопасность, карта клавиш, позиция до и ритм, скрипичный ключ',lessons:[
+{id:'1.1',title:'Настройка, посадка и правила',
+goal:'Настроишь место за пианино, подключишь его к сайту (если получится), узнаешь, как заниматься с пользой и без боли в руках.',
+theory:`<h3>Посадка</h3><p>${EV.e} Про посадку нет экспериментов — только советы производителей и педагогов. Но они сходятся:</p>
+<ul><li><b>Локти примерно на уровне клавиш</b> — предплечье почти горизонтально. Если запястья и локти сильно ниже клавиатуры, играть трудно.</li><li>Сиди <b>на передней половине банкетки</b>, по центру, напротив «до» в середине клавиатуры.</li><li>Ступни целиком на полу, спина прямая, плечи свободны.</li><li>Кисть — <b>«как будто держишь яйцо»</b>: пальцы округлы, не плоские и не «когтями».</li></ul>
+<div class="note">У цифрового пианино ловушка — складная «иксовая» стойка часто слишком высокая или низкая. Подбери высоту банкетки под локти, а не наоборот.</div>
+<h3>Руки берегут блоками</h3><p>${EV.s} Боль у клавишников встречается часто: в обзоре 12 исследований — у 26–77% музыкантов. Факторы риска, которые можно изменить: <b>больше 60 минут игры без перерыва</b>, больше 20 часов в неделю, <b>игра через боль</b>, отсутствие спорта.</p>
+<ul><li>Занятие — 15–30 минут, блоками по 5–10 минут, с короткими паузами.</li><li>Не больше часа подряд.</li><li><b>Гитара + пианино — это одни руки.</b> В дневнике считаем обе.</li><li>В модулях 1–3 — без октав и широких аккордов.</li></ul>
+<h3>Стоп-сигналы — прекращаем занятие</h3>${STOPH}<p>Если повторяется — к врачу. <b>Никогда не «доигрывать через боль».</b></p>
+<h3>Как заниматься с пользой</h3><p>${EV.s} В исследовании пианистов следующий день лучше всего предсказывала не длительность занятия и не число повторов, а <b>доля верных попыток</b>. Лучшие находили точное место ошибки, замедлялись и повторяли, пока не становилось устойчиво. Отсюда два правила курса:</p>
+<ol><li><b>Три чистых повтора подряд</b> — и только потом дальше.</li><li>Главная цифра — <b>процент верных попыток</b>, а не минуты. Тренажёры считают его сами.</li></ol>
+<p>${EV.s} И ещё: заканчивай занятие 1–2 чистыми проигрываниями главного нового — и не учи сразу после этого вторую похожую вещь. Так выученное лучше закрепляется во сне.</p>
+<h3>Подключение к сайту</h3><p>Если у пианино есть разъём <b>USB</b> (квадратный «как у принтера» или USB-C) — подключи его кабелем к компьютеру или Android-телефону и нажми «Подключить пианино» в любом тренажёре. Тогда сайт видит, какие клавиши ты нажимаешь. Работает в Chrome, Edge, Firefox на сайте kirius-cloud.github.io/podbor/pianino.html; внутри Claude и в Safari обычно не работает. Без провода есть экранная клавиатура и клавиши компьютера.</p>`,
+practice:{intro:'Проверь подключение и попробуй, как сайт видит клавиши. Потом — немного свободной игры на чёрных клавишах.',
+trainers:[['keys',0],['black',0]],
+ex:[{t:'Высота и локти',d:'Сядь, положи руки на клавиши. Попроси кого-нибудь посмотреть сбоку или сфотографируй себя: локти на уровне клавиш? Плечи не подняты?',ok:'предплечье почти горизонтально, плечи свободны.',lvl:'без звука'},
+{t:'Яйцо в ладони',d:'Положи руку на колено расслабленно — это и есть форма. Перенеси её на клавиши, не меняя.',ok:'пальцы округлые, кисть без напряжения.',lvl:'без звука'},
+{t:'Наушники',d:'Подключи наушники к пианино и выставь громкость так, чтобы было слышно мягкие ноты без напряжения.',ok:'можешь заниматься тихо, никому не мешая.',lvl:'тихо'}]},
+test:[
+{q:'На каком уровне должны быть локти?',o:['Сильно ниже клавиш','Примерно на уровне клавиш','Сильно выше плеч','Неважно'],a:1,why:'Предплечье почти горизонтально — так советуют производители и педагоги.'},
+{q:'Ты играешь 50 минут, и заныло запястье. Что делать?',o:['Доиграть пьесу до конца','Прекратить занятие; если повторится — к врачу','Играть сильнее','Перейти на гитару на час'],a:1,why:'Игра через боль — фактор риска. Гитара — те же руки.'},
+{q:'Что лучше всего предсказывает прогресс в исследовании пианистов?',o:['Сколько минут занимался','Сколько раз повторил','Доля верных попыток и работа над ошибкой','Громкость'],a:2,why:'Время и число повторов не предсказывали результат, доля верных попыток — да.'},
+{q:'Правило курса перед тем, как идти дальше:',o:['Один раз без ошибок','Три чистых повтора подряд','Десять раз в любом виде','Пока не надоест'],a:1,why:'Устойчивость важнее количества.'},
+{q:'Сколько играть подряд без перерыва?',o:['Сколько угодно','Не больше часа, лучше блоками по 5–10 минут','Ровно 2 часа','Не меньше часа'],a:1,why:'Больше 60 минут без перерыва — фактор риска боли.'},
+{q:'Как закончить занятие?',o:['Новой сложной пьесой','1–2 чистыми проигрываниями главного нового','Быстрыми гаммами на максимум','Чем угодно'],a:1,why:'Так выученное лучше закрепляется; вторая похожая новая вещь сразу после мешает.'},
+{q:'Гитара и пианино в один день — это…',o:['Разные руки, не считаем','Общая нагрузка на руки — считаем обе','Отдых для рук','Запрещено'],a:1,why:'Руки одни; в дневнике считаем оба инструмента.'}],
+hw:{task:`Настрой место за пианино и выбери <b>свою песню</b> — {SONG} — она будет в домашках весь курс. Опиши настройку и свой план занятий.`,
+fields:[{k:'setup',label:'Моё место: высота банкетки, локти, наушники, подключилось ли пианино к сайту',ph:'банкетка на 2 см выше, локти ровно; USB есть — подключилось в Chrome',rows:3},
+{k:'plan',label:'Мой план: сколько минут, в какие дни, как совмещаю с гитарой',ph:'20 минут после школы, 5 дней; в дни гитары — 15',rows:3},
+{k:'why',label:'Почему выбрал эту песню и что хочу уметь в ней к концу курса',ph:'',rows:2}],
+check:'Проверь безопасность плана: блоки, не больше часа подряд, учёт гитары, стоп-сигналы. Посадка: локти на уровне клавиш. Похвали конкретику. Ты не видишь и не слышишь ученика — опирайся на описание.'}},
+
+{id:'1.2',title:'Карта клавиатуры',
+goal:'Будешь мгновенно находить любую белую клавишу по чёрным группам, знать названия нот и октав — и сыграешь первую импровизацию на чёрных клавишах.',
+theory:`<h3>Чёрные клавиши — карта</h3><p>Чёрные клавиши идут группами: <b>две</b>, <b>три</b>, две, три… По ним находят всё остальное:</p>
+<ul><li><b>«До» (C)</b> — белая клавиша <b>слева от двух чёрных</b>.</li><li><b>«Фа» (F)</b> — белая слева от трёх чёрных.</li><li>Дальше по белым: до, ре, ми, фа, соль, ля, си — и снова до.</li></ul>
+<table class="tbl"><tr><th>Русское</th><td>до</td><td>ре</td><td>ми</td><td>фа</td><td>соль</td><td>ля</td><td>си</td></tr><tr><th>Буква</th><td>C</td><td>D</td><td>E</td><td>F</td><td>G</td><td>A</td><td>B</td></tr></table>
+<p>С гитары ты уже знаешь буквы — аккорды называются так же: C, Am, G.</p>
+<h3>Октавы</h3><p>От одной «до» до следующей — <b>октава</b>. В курсе октавы пишем цифрой: <b>C4</b> — «до» в середине клавиатуры (по-русски — «до первой октавы»), C3 — на октаву ниже («малой октавы»), C5 — выше («второй»).</p>
+<h3>Чёрные клавиши — первая импровизация</h3><p>Пять чёрных клавиш — это <b>пентатоника</b>: на них почти невозможно сыграть «фальшиво». ${EV.e} Педагоги дают её с первых уроков, чтобы сразу было творчество, а не только упражнения. ${EV.s} Исследования показывают, что игра на слух и импровизация связаны с общей музыкальностью — поэтому в курсе они идут с первого модуля вместе с нотами.</p>`,
+practice:{intro:'Сначала карта, потом свобода на чёрных клавишах.',
+trainers:[['keys',0],['keys',1],['keys',2],['black',0],['black',1]],
+goals:[['keys',1,'«Найди клавишу»: белые клавиши']],
+ex:[{t:'Все «до» сверху вниз',d:'Сыграй все «до» на пианино снизу вверх, называя октавы: C2, C3, C4…',ok:'нашёл все «до» без ошибок и назвал октавы.',lvl:'тихо'},
+{t:'Вопрос — ответ',d:'На чёрных клавишах: сыграй короткий мотив из 3 нот, потом «ответь» ему мотивом, который заканчивается на самой низкой чёрной клавише группы из трёх.',ok:'есть 3 пары «вопрос — ответ».',lvl:'тихо'}]},
+test:[
+{q:'Где «до»?',o:['Слева от трёх чёрных','Слева от двух чёрных','Справа от двух чёрных','Между двумя чёрными'],a:1,why:'«До» — белая клавиша слева от группы из двух чёрных.'},
+{q:'Где «фа»?',o:['Слева от трёх чёрных','Слева от двух чёрных','Справа от трёх чёрных','Посередине'],a:0,why:'«Фа» — слева от группы из трёх чёрных.'},
+{q:'Как буквой пишется «соль»?',o:['S','G','C','A'],a:1,why:'до–C, ре–D, ми–E, фа–F, соль–G, ля–A, си–B.'},
+{q:'Что такое C4?',o:['Аккорд','«До» в середине клавиатуры (первой октавы)','Четвёртая клавиша','Чёрная клавиша'],a:1,why:'C4 — до первой октавы, середина клавиатуры.'},
+{q:'Почему на чёрных клавишах трудно сыграть фальшиво?',o:['Они громче','Пять чёрных клавиш — пентатоника, звуки хорошо сочетаются','Они настроены отдельно','Это неправда'],a:1,why:'Пентатоника без «острых» полутонов — все сочетания звучат мягко.'}],
+hw:{task:`Три дня по 5 минут импровизируй на чёрных клавишах (с басом из тренажёра). Потом попробуй на слух найти <b>первую ноту своей песни</b> — {SONG}: напой её и поищи на клавиатуре.`,
+fields:[{k:'improv',label:'Импровизация: что пробовал (медленно, ритм, вопрос — ответ)',ph:'',rows:3},
+{k:'first',label:'Первая нота песни: какую клавишу нашёл и как искал',ph:'напел, искал от «до» вверх — похоже на ми',rows:2}],
+check:'Похвали творчество и поиск. Если ищет первую ноту — подскажи стратегию: напеть, сыграть «до», понять выше или ниже, двигаться шагами. Не утверждай, какая нота в песне на самом деле — ты её не слышишь.'}},
+
+{id:'1.3',title:'Позиция «до», пальцы и ритм',
+goal:'Поставишь руки в позицию «до», выучишь номера пальцев и научишься держать ровную долю со счётом «раз-и» и движением.',
+theory:`<h3>Номера пальцев</h3><p>На обеих руках: <b>1 — большой</b>, 2 — указательный, 3 — средний, 4 — безымянный, 5 — мизинец. Цифры над нотами — это аппликатура, какой палец ставить.</p>
+<h3>Позиция «до»</h3><ul><li><b>Правая рука:</b> 1-й палец на C4, дальше по одному пальцу на клавишу: D4 — 2, E4 — 3, F4 — 4, G4 — 5.</li><li><b>Левая рука:</b> 5-й палец на C3, … 1-й на G3.</li></ul><p>Пять пальцев — пять соседних белых клавиш. Пока мелодия в позиции, рука не двигается.</p>
+<h3>Ритм: доля и счёт</h3><p>${EV.s} Метаанализ исследований чтения ритма показал: лучше всего работает <b>счёт вместе с движением</b> — хлопками, шагом, постукиванием ногой. Какая система счёта — почти не важно; в курсе считаем <b>«раз-и, два-и»</b>.</p>
+<table class="tbl"><tr><th>Длительность</th><th>Счёт в 4/4</th></tr><tr><td>Целая</td><td>раз-и-два-и-три-и-четыре-и</td></tr><tr><td>Половинная</td><td>раз-и-два-и</td></tr><tr><td>Четверть</td><td>раз-и</td></tr><tr><td>Восьмая</td><td>«раз» или «и»</td></tr></table>
+<p>Доля — это ровный «пульс» песни, под который хочется топать ногой. Нога стучит доли, рот считает, руки играют ритм.</p>`,
+practice:{intro:'Режим ожидания — для разучивания мелодий в позиции, тапалка — для ритма. Считай вслух.',
+trainers:[['wait',0],['wait',1],['tap',0],['tap',1]],
+goals:[['tap',0,'Ритм-тапалка: четверти и половинки']],
+ex:[{t:'Пальцы по очереди',d:'В позиции «до» правой рукой: 1-2-3-4-5-4-3-2-1, медленно, на «раз-и» каждая. Потом левой.',ok:'три чистых повтора подряд каждой рукой.',lvl:'тихо'},
+{t:'Нога, рот, руки',d:'Включи песню, стучи ногой доли и считай «раз-и, два-и». Потом хлопай ритм начала куплета, не переставая стучать ногой.',ok:'нога не сбивается, когда руки хлопают ритм.',lvl:'без звука'}]},
+test:[
+{q:'Какой номер у большого пальца?',o:['5','1','2','0'],a:1,why:'Большой — 1, мизинец — 5, на обеих руках.'},
+{q:'Правая рука в позиции «до»: какой палец на G4?',o:['1','3','5','4'],a:2,why:'C4–1, D4–2, E4–3, F4–4, G4–5.'},
+{q:'Что лучше всего помогает читать ритм по исследованиям?',o:['Цветные ноты','Счёт вместе с движением','Только слушать','Метроном без счёта'],a:1,why:'Метаанализ: счёт + движение (хлопки, шаг).'},
+{q:'Сколько долей длится половинная нота?',o:['1','2','4','½'],a:1,why:'Половинная — две доли.'},
+{q:'Сколько восьмых в одной четверти?',o:['1','2','4','8'],a:1,why:'Четверть = две восьмые: «раз-и».'}],
+hw:{task:`Найди ритм начала куплета <b>своей песни</b> — {SONG}: простучи его, считая «раз-и», а ногой держи доли. Плюс 3 дня — пальцы по очереди в позиции «до» каждой рукой.`,
+fields:[{k:'rhythm',label:'Ритм начала песни: как считал и где было трудно',ph:'«раз-и два-и» — на «и» перед припевом сбивался',rows:3},
+{k:'clean',label:'Пальцы в позиции: сколько попыток до трёх чистых подряд',ph:'правая — 5, левая — 9',rows:2}],
+check:'Проверь, что ученик считает вслух и держит доли ногой; что использует правило «три чистых подряд». Подскажи, как замедлиться в трудном месте. Ты не слышишь песню — не утверждай её ритм.'}},
+
+{id:'1.4',title:'Скрипичный ключ: якоря',
+goal:'Будешь узнавать ноты на скрипичном нотоносце по трём якорям — C4, G4, C5 — и читать соседние ноты шагами и скачками.',
+theory:`<h3>Нотоносец</h3><p>Пять линеек. Ноты пишутся на линейках и между ними. Чем выше нота на нотоносце, тем она выше по звуку и правее на клавиатуре. Скрипичный ключ 𝄞 — для правой руки и всего, что выше середины.</p>
+<h3>Три якоря</h3><table class="tbl"><tr><th>Нота</th><th>Где</th></tr><tr><td><b>C4</b> — до первой октавы</td><td>на маленькой добавочной линейке под нотоносцем</td></tr><tr><td><b>G4</b> — соль</td><td>вторая линейка снизу — вокруг неё закручен скрипичный ключ (поэтому его ещё зовут «ключ соль»)</td></tr><tr><td><b>C5</b> — до второй октавы</td><td>третий промежуток снизу</td></tr></table>
+<h3>Шаги и скачки</h3><p>От якоря читаем направлением: <b>шаг</b> — с линейки на соседний промежуток (соседняя клавиша), <b>скачок</b> — с линейки на линейку (через одну клавишу).</p>
+<p>${EV.s} Исследования о методах чтения нот противоречивы: где-то лучше работали якоря, где-то — чтение интервалами. Зато ясно, что опытные читают <b>группами</b>, а не по одной ноте. Поэтому в курсе гибрид: сначала якоря, потом шаги и скачки, потом группы из 3–5 нот. ${EV.s} Распознавание нот тренируется быстро: в исследованиях новички выходили на уверенный уровень за 10–26 часов практики.</p>
+<div class="note">Цветные и «упрощённые» ноты не помогают читать настоящие — поэтому в тренажёрах только обычный нотоносец.</div>
+<h3>Пою 1–3–5</h3><p>Сыграй C4, E4, G4 — это «до-ми-соль», ступени 1–3–5. Пропой их. Этот «треугольник» — основа аккорда до мажор и опора слуха на весь курс.</p>`,
+practice:{intro:'Флеш-ноты — на скорость и точность, режим ожидания — чтение коротких мелодий, «Найди на слух» — до, ми, соль.',
+trainers:[['notes',0],['notes',1],['wait',2],['ear',0]],
+goals:[['notes',0,'Флеш-ноты: скрипичные якоря'],['notes',1,'Флеш-ноты: шаги от якорей']],
+ex:[{t:'Якорь и сосед',d:'Сыграй C4, потом ноту на шаг выше и на скачок выше, назови их. То же от G4 и C5, вверх и вниз.',ok:'все соседи названы и сыграны без подсказки.',lvl:'тихо'},
+{t:'Пою 1–3–5',d:'Сыграй до-ми-соль и пропой их тихо. Потом пропой без пианино и проверь клавишами.',ok:'пропетые ноты совпадают с клавишами.',lvl:'тихо'}]},
+test:[
+{q:'Где на нотоносце C4?',o:['На третьей линейке','На добавочной линейке под нотоносцем','В верхнем промежутке','Над нотоносцем'],a:1,why:'C4 — на маленькой добавочной линейке снизу.'},
+{q:'Вокруг какой линейки закручен скрипичный ключ?',o:['Первой — ми','Второй — соль','Третьей — си','Пятой — фа'],a:1,why:'Скрипичный ключ «держит» соль на второй линейке.'},
+{q:'Шаг на нотоносце — это…',o:['С линейки на линейку','С линейки на соседний промежуток','Прыжок на октаву','Пауза'],a:1,why:'Шаг — соседняя клавиша; скачок — через одну.'},
+{q:'Как читают опытные музыканты?',o:['По одной ноте с названием','Группами нот, по форме','Только на слух','По цветам'],a:1,why:'Исследования: опытные читают группами.'},
+{q:'Помогают ли цветные ноты научиться читать обычные?',o:['Да, сильно','Нет, по метаанализу не переносятся','Только детям','Только на гитаре'],a:1,why:'Альтернативные записи не переносятся на чтение обычных нот.'},
+{q:'Какие ступени у «до-ми-соль» в до мажоре?',o:['1–2–3','1–3–5','1–4–5','3–5–7'],a:1,why:'До — 1, ми — 3, соль — 5: основа мажорного аккорда.'}],
+hw:{task:`Найди на слух <b>тонику</b> своей песни — {SONG}: «домашнюю» ноту, на которой песня хочет закончиться. Напой от неё 1–3–5 и найди эти три ноты на клавиатуре.`,
+fields:[{k:'tonic',label:'Тоника песни: какую клавишу нашёл и как проверял',ph:'конец припева «садится» на ля; проверил, сыграв ля под последней нотой',rows:3},
+{k:'135',label:'1–3–5 от тоники: какие клавиши (белые и чёрные)',ph:'ля – до – ми',rows:2},
+{k:'notes',label:'Флеш-ноты: точность и время ответа',ph:'якоря 95%, медиана 1,8 с',rows:2}],
+check:'Проверь логику поиска тоники (где песня «закончилась»). Проверь арифметику 1–3–5: мажор — 4+3 полутона, минор — 3+4. Если 1–3–5 вышло минорным — это нормально, песня может быть минорной: объясни. Не утверждай тональность песни — ты её не слышишь.'}}
+]},
+{n:2,title:'Два ключа и первые аккорды',sub:'Басовый ключ, длительности, трезвучия, ступени и функции',lessons:[{id:'2.1',title:'Басовый ключ',stub:1},{id:'2.2',title:'Длительности, паузы, размеры',stub:1},{id:'2.3',title:'Трезвучия: мажор и минор',stub:1},{id:'2.4',title:'Ступени и функции: T–S–D',stub:1}]},
+{n:3,title:'Две руки и обращения',sub:'Независимость рук, обращения, гаммы, старт чтения с листа',lessons:[{id:'3.1',title:'Независимость рук',stub:1},{id:'3.2',title:'Обращения и голосоведение',stub:1},{id:'3.3',title:'Гаммы до и соль мажор',stub:1},{id:'3.4',title:'Чтение с листа: старт',stub:1}]},
+{n:4,title:'Аккомпанемент и пение',sub:'Лид-шит, поп-фактура, паттерны левой руки, играю и пою',lessons:[{id:'4.1',title:'Лид-шит: мелодия и аккорды',stub:1},{id:'4.2',title:'Поп-фактура',stub:1},{id:'4.3',title:'Паттерны левой руки',stub:1},{id:'4.4',title:'Играю и пою',stub:1}]},
+{n:5,title:'Подбор на слух и новые тональности',sub:'Стратегия подбора, бас и аккорды, тональности, сольфеджирование, чтение с листа',lessons:[{id:'5.1',title:'Стратегия подбора',stub:1},{id:'5.2',title:'Подбор баса и аккордов',stub:1},{id:'5.3',title:'Новые тональности',stub:1},{id:'5.4',title:'Сольфеджирование',stub:1},{id:'5.5',title:'Чтение с листа двумя руками',stub:1}]},
+{n:6,title:'Импровизация и своя аранжировка',sub:'Вопрос–ответ, импровизация над аккордами, аранжировка, финал',lessons:[{id:'6.1',title:'Вопрос — ответ и мотив',stub:1},{id:'6.2',title:'Импровизация над аккордами',stub:1},{id:'6.3',title:'Аранжировка своей песни',stub:1},{id:'6.4',title:'Финал: играю и пою',stub:1}]}
+];
+// ================= СОСТОЯНИЕ =================
+const KEY='nota-piano-v1';
+const DEF=()=>({v:1,name:'',song:null,sound:true,midiSound:false,lessons:{},stats:{},trLvl:{},leit:{},dayAcc:{},diary:{entries:[]},chat:[],created:today()});
+let canStore=true;
+function load(){try{localStorage.setItem('__t','1');localStorage.removeItem('__t')}catch(e){canStore=false;return DEF()}try{const r=localStorage.getItem(KEY);return r?norm(JSON.parse(r)):DEF()}catch(e){return DEF()}}
+function norm(o){const x=Object.assign(DEF(),o||{});x.diary=Object.assign({entries:[]},x.diary||{});x.diary.entries=x.diary.entries||[];['lessons','stats','trLvl','leit','dayAcc'].forEach(k=>{if(typeof x[k]!=='object'||!x[k])x[k]={}});if(!Array.isArray(x.chat))x.chat=[];return x}
+let S=load();
+function save(){if(!canStore)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){canStore=false;storeWarn()}}
+function storeWarn(){$('#storewarn').innerHTML=canStore?'':'<div class="warnbar">Прогресс не сохранится: хранилище браузера недоступно (например, приватный режим).</div>'}
+const LS=id=>S.lessons[id]||(S.lessons[id]={});
+const MON=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+const fmtD=iso=>{if(!iso)return'';const [y,m,d]=iso.split('-').map(Number);return `${d} ${MON[m-1]}`+(y!==new Date().getFullYear()?` ${y}`:'')};
+const songStr=()=>S.song?`«${S.song.t}»${S.song.a?' — '+S.song.a:''}`:'твоя песня (выбери в профиле)';
+const CURSUB=h=>String(h||'').replace(/\{SONG\}/g,esc(songStr()));
+const ALL=[];COURSE.forEach(m=>m.lessons.forEach(l=>{l.mod=m;ALL.push(l)}));
+const byId=id=>ALL.find(l=>l.id===id);const idx=id=>ALL.findIndex(l=>l.id===id);
+const isDone=id=>!!(S.lessons[id]&&S.lessons[id].done);
+const isOpen=id=>{const i=idx(id),L=ALL[i];if(!L||L.stub)return false;return i===0||isDone(ALL[i-1].id)};
+const doneCount=()=>ALL.filter(l=>isDone(l.id)).length;
+const curIdx=()=>{const i=ALL.findIndex(l=>!isDone(l.id));return i<0?ALL.length-1:i};
+const hashOf=id=>'l-'+id.replace('.','-');
+let PAGE='Курс',PAGE_LESSON=null;
+const NAV=[['home','Курс'],['trainers','Тренажёры'],['diary','Дневник'],['safety','Руки и безопасность'],['profile','Профиль']];
+function drawNav(h){$('#nav').innerHTML=NAV.map(([k,t])=>`<a href="#${k}" ${h===k||(k==='home'&&h.startsWith('l-'))?'aria-current="page"':''}>${t}</a>`).join('')}
+function route(){const h=(location.hash||'#home').slice(1);if(!S.name&&h!=='safety'){V.onboard();drawNav('');return}drawNav(h);PAGE_LESSON=null;window.scrollTo(0,0);window.TAPHANDLER=null;
+  if(h.startsWith('l-')){V.lesson(h.slice(2).replace('-','.'));return}(V[h]||V.home)()}
+window.addEventListener('hashchange',route);
+const V={};const app=()=>$('#app');
+
+// ================= ОНБОРДИНГ =================
+let OB={st:0,name:'',song:null};
+V.onboard=function(){PAGE='Знакомство';const a=app();
+  if(OB.st===0){a.innerHTML=`<section class="hero"><div class="ph"><img src="img/piano-hero.jpg" alt="Пианист за инструментом"></div><div class="tx"><div class="pre">Научиться играть для себя и для своей песни</div><h1>Пианино<small>для начинающих</small></h1><div class="arrow">↓</div><div class="res">Ноты, аккорды, слух и своя песня</div></div></section>
+   <section class="wht"><div class="ob"><span class="sub">Знакомство · 01 / 03</span><h2 style="margin:8px 0 18px">Как тебя зовут?</h2><label class="f"><span>Имя</span><input type="text" id="obn" maxlength="40" value="${esc(OB.name)}"></label><button class="btn" id="obg">Дальше →</button></div></section>`;
+   const go=()=>{const v=$('#obn').value.trim();if(!v){toast('Напиши имя');return}OB.name=v;OB.st=1;V.onboard()};$('#obg').onclick=go;$('#obn').onkeydown=e=>{if(e.key==='Enter')go()};return}
+  if(OB.st===1){a.innerHTML=`<section class="wht"><div class="ob"><span class="sub">Знакомство · 02 / 03</span><h2 style="margin:8px 0 8px">Твоя песня</h2><p class="muted">К ней будут все домашки: аккорды, аккомпанемент, игра и пение. Можно сменить в профиле.</p><div class="songs">${SONGS.map(s=>`<button type="button" class="song" data-s="${s.id}" aria-pressed="${OB.song&&OB.song.id===s.id}"><div><b>${esc(s.t)}</b><br><span>${esc(s.a)} · ${esc(s.why)}</span></div></button>`).join('')}</div>
+   <details><summary style="cursor:pointer">Своя песня</summary><div class="row" style="margin-top:8px"><input type="text" id="obct" placeholder="Название" style="flex:1;min-width:160px"><input type="text" id="obca" placeholder="Исполнитель" style="flex:1;min-width:160px"><button class="btn small ghost" id="obc" type="button">Выбрать</button></div></details>
+   <div class="row" style="margin-top:18px"><button class="btn ghost" id="obb" type="button">Назад</button><button class="btn" id="obg" type="button">Дальше →</button></div></div></section>`;
+   $$('.song').forEach(b=>b.onclick=()=>{OB.song=SONGS.find(s=>s.id===b.dataset.s);$$('.song').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+   $('#obc').onclick=()=>{const t=$('#obct').value.trim();if(!t){toast('Напиши название');return}OB.song={id:'custom',custom:1,t,a:$('#obca').value.trim()};$$('.song').forEach(x=>x.setAttribute('aria-pressed','false'));toast('Выбрано: '+t)};
+   $('#obb').onclick=()=>{OB.st=0;V.onboard()};$('#obg').onclick=()=>{if(!OB.song){toast('Выбери песню или впиши свою');return}OB.st=2;V.onboard()};return}
+  a.innerHTML=`<section class="wht"><div class="ob"><span class="sub">Знакомство · 03 / 03</span><h2 style="margin:8px 0 12px">Три правила для рук</h2><ol><li><b>Блоками.</b> 15–30 минут, по 5–10 минут с паузами, не больше часа подряд. Гитара — те же руки.</li><li><b>Не через боль.</b> Боль, онемение, покалывание — заканчиваем занятие; если повторяется — к врачу.</li><li><b>Три чистых подряд.</b> Медленно и без ошибок лучше, чем быстро и с ошибками.</li></ol>
+   <label class="chk" style="margin:6px 0 18px"><input type="checkbox" id="oba"> Понял, буду соблюдать</label><div class="row"><button class="btn ghost" id="obb" type="button">Назад</button><button class="btn" id="obg" type="button">Начать курс →</button></div></div></section>`;
+  $('#obb').onclick=()=>{OB.st=1;V.onboard()};$('#obg').onclick=()=>{if(!$('#oba').checked){toast('Отметь, что понял правила');return}S.name=OB.name;S.song=OB.song;save();location.hash='#home';route()}};
+
+// ================= ГЛАВНАЯ =================
+const DISC=[['Нотная грамота','Скрипичный и басовый ключ, ритм со счётом и движением.'],['Гармония','Аккорды, ступени, обращения и функции — от ядра I–IV–V–vi.'],['Слух и сольфеджио','Пение по нотам ступенями и проверка на клавишах.'],['Техника','Посадка, аппликатура, независимость рук, гаммы — без боли.'],['Чтение с листа','Каждый день немного нового — без остановок.'],['Аккомпанемент и пение','Аккорды левой, мелодия правой, играю и пою свою песню.'],['Подбор и импровизация','На слух — с первого урока, на чёрных клавишах и над аккордами.']];
+V.home=function(){PAGE='Главная курса';const c=ALL[curIdx()],dn=doneCount(),da=S.dayAcc[today()];
+  app().innerHTML=`<section class="hero"><div class="ph"><img src="img/piano-hero.jpg" alt="Пианист за инструментом"></div><div class="tx"><div class="pre">${esc(S.name)}, ${dn?`пройдено ${dn} из ${ALL.length}`:'начинаем с урока 1.1'}</div><h1>Пианино<small>для начинающих</small></h1><div class="arrow">↓</div><div class="res">Следующий урок: ${esc(c.title)}</div><div class="row"><a class="btn" href="#${hashOf(c.id)}">${dn?'Продолжить':'Начать'} →</a><a class="btn ghost" href="#trainers">Тренажёры</a></div></div></section>
+  <section class="blk band"><div class="wrap"><h2>Курс в цифрах</h2><div class="hr"></div><div class="nums"><div><b>6</b><span>модулей — от карты клавиш<br>до своей песни с пением</span></div><div><b>25</b><span>уроков с тренажёрами,<br>тестами и домашками</span></div><div><b>${da?Math.round(100*da.ok/da.n)+'%':'—'}</b><span>верных попыток сегодня —<br>главная цифра занятия</span></div></div></div></section>
+  <section class="strip" aria-hidden="true"><img src="img/piano-1.jpg" alt=""><img src="img/piano-2.jpg" alt=""><img src="img/piano-3.jpg" alt=""></section>
+  <section class="wht band"><div class="wrap"><h2>Семь дисциплин</h2><p class="sub">В каждом модуле — все, в разной пропорции</p><div class="hr"></div><div class="cards">${DISC.map(([t,d])=>`<div class="card"><span class="ic">${ICN.note}</span><b>${t}</b>${d}</div>`).join('')}</div></div></section>
+  <section class="blk band"><div class="wrap"><h2>Программа</h2><p class="sub">Модуль ${c.mod.n} из 6 · своя песня: ${esc(songStr())}</p><div class="hr"></div><div class="prog">${COURSE.map(m=>{const ls=m.lessons,dm=ls.filter(l=>isDone(l.id)).length,stub=ls.every(l=>l.stub),cur=m===c.mod;
+    return `<div class="mcard ${cur?'cur':''}"><div><span class="st">${stub?'скоро':dm?`${dm}/${ls.length}`:cur?'сейчас':'закрыт'}</span><div class="n">${pad(m.n)}</div><div class="t">${esc(m.title)}</div></div><ul class="ls">${ls.map(l=>{const d=isDone(l.id),o=isOpen(l.id);return `<li><a href="#${hashOf(l.id)}" class="${o||d?'':'x'}">${l.id} ${esc(l.title)}${d?' ✓':''}</a></li>`}).join('')}</ul></div>`}).join('')}</div></div></section>`};
+
+// ================= УРОК =================
+V.lesson=function(id){const L=byId(id);if(!L){V.home();return}PAGE_LESSON=L;PAGE='Урок '+L.id;const i=idx(id);
+  const head=`<section class="lh"><div class="l"><span class="sub">Модуль ${L.mod.n} · ${esc(L.mod.title)}</span><div class="big">${pad(i+1)}<small>/${ALL.length}</small></div></div><div class="r"><span class="sub gold">Урок ${L.id}</span><h2 style="margin-top:8px">${esc(L.title)}</h2>`;
+  if(L.stub||!isOpen(id)&&!isDone(id)){app().innerHTML=head+`<p class="goal">${L.stub?'Урок готовится — он появится, когда мы соберём этот модуль. Тренажёры открыты всегда.':'Урок откроется, когда пройдёшь предыдущий.'}</p><div class="row"><a class="btn" href="#${hashOf(ALL[curIdx()].id)}">К текущему уроку</a><a class="btn ghost" href="#trainers">Тренажёры</a></div></div></section>`;return}
+  const r=LS(id),P=L.practice;
+  app().innerHTML=head+`<p class="goal"><b>Цель.</b> ${esc(L.goal)}</p></div></section>
+  <nav class="secnav" aria-label="Разделы урока"><a href="#s-th" data-j>Теория</a><a href="#s-pr" data-j>Практика</a><a href="#s-te" data-j class="${r.test&&r.test.passed?'ok':''}">Тест</a><a href="#s-hw" data-j class="${r.hw&&r.hw.submitted?'ok':''}">Домашка</a></nav>
+  <section class="wht sheet" id="s-th"><div class="wrap"><h2>Теория</h2><div class="hr"></div><div class="txt">${CURSUB(L.theory)}</div></div></section>
+  <section class="blk sheet" id="s-pr"><div class="wrap"><h2>Практика</h2><p class="sub">${esc(P.intro)}</p><div class="hr"></div>${P.goals?'<div id="goals"></div>':''}<div id="trs"></div><h3>Упражнения</h3><div class="exs">${P.ex.map((x,k)=>`<div class="ex"><b>${esc(x.t)}</b><span class="tag">${esc(x.lvl||'')}</span><p style="grid-column:1/-1;margin:0">${CURSUB(esc(x.d))}</p><div class="q"><b style="font:inherit;color:#ebe8e1;text-transform:none;letter-spacing:0">Получилось, если</b> ${esc(x.ok)}</div><label class="chk"><input type="checkbox" data-ex="${k}" ${r.ex&&r.ex[k]?'checked':''}> Сделано</label></div>`).join('')}</div></div></section>
+  <section class="pap sheet" id="s-te"><div class="wrap"><h2>Тест</h2><div class="hr"></div><div id="test"></div></div></section>
+  <section class="wht sheet" id="s-hw"><div class="wrap"><h2>Домашка</h2><p class="sub">На своей песне</p><div class="hr"></div><div id="hw"></div><div id="fin"></div></div></section>`;
+  $$('[data-j]').forEach(a=>a.onclick=e=>{e.preventDefault();$(a.getAttribute('href')).scrollIntoView({behavior:'smooth'})});
+  const trs=$('#trs');P.trainers.forEach(([t,l])=>{const d=document.createElement('div');trs.appendChild(d);mountTrainer(d,t,{level:l})});
+  $$('[data-ex]').forEach(c=>c.onchange=()=>{r.ex=r.ex||{};r.ex[c.dataset.ex]=c.checked;save()});
+  if(P.goals)goals(L);renderTest($('#test'),L);renderHW($('#hw'),L);renderFin(L)};
+function goals(L){const g=$('#goals');const draw=()=>{if(!document.body.contains(g))return;g.innerHTML=`<div class="note" style="max-width:900px"><b>Зачёт тренажёра:</b><ul style="margin:6px 0 0">${L.practice.goals.map(([t,l,n])=>{const lp=lastPct(t,l),ok=mastered(t,l);return `<li>${ok?'✓ ':''}${esc(n)}: ${lp?`${lp.p}% из последних ${lp.n}`:'ответов пока нет'} · зачётных дней ${Math.min(2,passDays(t,l))} из 2${ok?' — зачтено':''}</li>`}).join('')}</ul><p class="muted" style="margin:6px 0 0;font-size:13.5px">Зачётный день — 90% верных в последних 10–20 попытках. Нужно два разных дня: один удачный день может быть везением.</p></div>`};draw();const iv=setInterval(()=>{if(!document.body.contains(g)){clearInterval(iv);return}draw()},3000)}
+
+function renderTest(box,L){const r=LS(L.id),qs=shuffle(L.test),ans={};
+  box.innerHTML=`<p>${qs.length} ${plural(qs.length,['вопрос','вопроса','вопросов'])}. Зачёт — 70%. После каждого ответа — разбор.${r.test?` Лучший результат: <b>${Math.round(r.test.best*100)}%</b>${r.test.passed?' — тест сдан':''}.`:''}</p><div class="qs"></div><div class="tres" aria-live="polite"></div>`;
+  qs.forEach((q,qi)=>{const order=shuffle(q.o.map((_,k)=>k)),d=document.createElement('div');d.className='q';d.innerHTML=`<p>${qi+1}. ${esc(q.q)}</p>${order.map(k=>`<button type="button" class="o" data-i="${k}">${esc(q.o[k])}</button>`).join('')}<div class="why" hidden></div>`;
+    d.onclick=e=>{const b=e.target.closest('.o');if(!b||qi in ans)return;const k=+b.dataset.i,ok=k===q.a;ans[qi]=ok;b.classList.add(ok?'ok':'bad');if(!ok)$(`.o[data-i="${q.a}"]`,d).classList.add('ok');const w=$('.why',d);w.hidden=false;w.innerHTML=(ok?'<b>Верно.</b> ':`<b>Разбор:</b> правильно — «${esc(q.o[q.a])}». `)+esc(q.why);if(Object.keys(ans).length===qs.length)fin()};$('.qs',box).appendChild(d)});
+  function fin(){const c=Object.values(ans).filter(Boolean).length,sc=c/qs.length,prev=r.test||{best:0,passed:false};r.test={best:Math.max(prev.best,sc),passed:prev.passed||sc>=.7};save();const ok=sc>=.7;
+    $('.tres',box).innerHTML=`<p class="result ${ok?'ok':'bad'}">${c} из ${qs.length} (${Math.round(sc*100)}%). ${ok?'Тест сдан':'Пока не хватает до 70%'}</p><p>${ok?'Дальше — домашка.':'Перечитай разборы и теорию, потом попробуй снова.'}</p><button class="btn ghost small" type="button" id="retest">Пройти заново</button>`;$('#retest').onclick=()=>{renderTest(box,L);box.scrollIntoView({behavior:'smooth'})};renderFin(L);markSec()}}
+function markSec(){const L=PAGE_LESSON;if(!L)return;const r=LS(L.id);const a=$$('.secnav a');if(a[2])a[2].classList.toggle('ok',!!(r.test&&r.test.passed));if(a[3])a[3].classList.toggle('ok',!!(r.hw&&r.hw.submitted))}
+function renderHW(box,L){const H=L.hw,r=LS(L.id);r.hw=r.hw||{v:{}};const v=r.hw.v;
+  box.innerHTML=`<div class="txt"><p>${CURSUB(H.task)}</p></div><form id="hwf">${H.fields.map(f=>`<label class="f"><span>${esc(f.label)}</span><textarea name="${f.k}" rows="${f.rows||3}" placeholder="${esc(f.ph||'')}">${esc(v[f.k]||'')}</textarea></label>`).join('')}<div class="row"><button class="btn" type="submit">${r.hw.submitted?'Сохранить и сдать ещё раз':'Сдать домашку'}</button><button class="btn ghost" type="button" id="hwai">Проверить у куратора</button><span class="muted" id="hwst">${r.hw.submitted?'Сдано '+fmtD(r.hw.at):'Черновик сохраняется сам'}</span></div></form><div id="hwfb"></div>`;
+  const form=$('#hwf',box);let tm=null;form.oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>{H.fields.forEach(f=>v[f.k]=form.elements[f.k].value);save()},400)};
+  form.onsubmit=e=>{e.preventDefault();H.fields.forEach(f=>v[f.k]=form.elements[f.k].value);if(H.fields.some(f=>!(v[f.k]||'').trim())){toast('Заполни все поля — хотя бы коротко');return}r.hw.submitted=true;r.hw.at=today();save();toast('Домашка сдана');renderHW(box,L);renderFin(L);markSec()};
+  $('#hwai',box).onclick=()=>{H.fields.forEach(f=>v[f.k]=form.elements[f.k].value);save();checkHW(L,$('#hwfb',box))};
+  if(r.hw.fb)$('#hwfb',box).innerHTML=`<div class="fbk"><b>Куратор</b><div class="md">${md(r.hw.fb)}</div></div>`}
+function renderFin(L){const r=LS(L.id),box=$('#fin');if(!box)return;const t=r.test&&r.test.passed,h=r.hw&&r.hw.submitted;if(t&&h&&!r.done){r.done=true;r.doneAt=today();save();toast('Урок пройден!')}
+  const nx=ALL[idx(L.id)+1];box.innerHTML=r.done?`<div class="fbk" style="margin-top:22px"><b>Урок ${L.id} пройден.</b><p style="margin:6px 0 10px">${nx?(nx.stub?'Следующий модуль ещё готовится. А пока — тренажёры, импровизация и дневник.':'Дальше — '+esc(nx.title)+'.'):'<b>Курс «Пианино» пройден!</b> Продолжай чтение с листа каждый день и играй свою песню.'}</p>${nx&&!nx.stub?`<a class="btn" href="#${hashOf(nx.id)}">Урок ${nx.id}</a>`:'<a class="btn" href="#trainers">Тренажёры</a>'}</div>`:`<p class="muted" style="margin-top:18px">Урок засчитается, когда сдашь тест (${t?'✓':'нет'}) и домашку (${h?'✓':'нет'}).</p>`}
+
+// ================= ТРЕНАЖЁРЫ =================
+V.trainers=function(){PAGE='Тренажёры';app().innerHTML=`<section class="blk sheet"><div class="wrap"><h2>Тренажёры</h2><p class="sub">Открыты всегда. Пианино по USB, экранная клавиатура или клавиши компьютера.</p><div class="hr"></div>
+  <div class="row" style="margin:0 0 18px;font-size:13.5px"><label class="chk"><input type="checkbox" id="snd" ${S.sound!==false?'checked':''}> Звук экранной клавиатуры</label><label class="chk"><input type="checkbox" id="msnd" ${S.midiSound?'checked':''}> Дублировать звук пианино в браузере</label></div><div id="alltr"></div></div></section>`;
+  $('#snd').onchange=e=>{S.sound=e.target.checked;save()};$('#msnd').onchange=e=>{S.midiSound=e.target.checked;save()};
+  const b=$('#alltr');['notes','keys','wait','tap','ear','black'].forEach(id=>{const d=document.createElement('div');b.appendChild(d);mountTrainer(d,id,{})})};
+
+// ================= ДНЕВНИК =================
+const HAND=['Легко','Усталость','Боль'];
+V.diary=function(){PAGE='Дневник';const t=today(),es=S.diary.entries,l7=es.filter(e=>(new Date(t)-new Date(e.d))/864e5<7);
+  const d35=new Set(es.filter(e=>(new Date(t)-new Date(e.d))/864e5<35).map(e=>e.d)).size,p7=l7.reduce((a,e)=>a+(e.pm||0),0),g7=l7.reduce((a,e)=>a+(e.gm||0),0);
+  const accs=Object.entries(S.dayAcc).filter(([d])=>(new Date(t)-new Date(d))/864e5<7),acc=accs.reduce((a,[,v])=>[a[0]+v.ok,a[1]+v.n],[0,0]),te=es.find(e=>e.d===t&&!e.rest),da=S.dayAcc[t];
+  const pains=es.filter(e=>e.hand===2&&(new Date(t)-new Date(e.d))/864e5<14).length;
+  app().innerHTML=`<section class="wht sheet"><div class="wrap"><h2>Дневник</h2><p class="sub">${fmtD(t)}</p><div class="hr"></div>
+   ${te&&te.hand===2?`<div class="alert"><b>Сегодня — отдых для рук.</b><p style="margin:6px 0 0">Боль — сигнал остановиться: никакой игры через боль, ни на пианино, ни на гитаре. ${pains>=2?'Боль уже не в первый раз за две недели — покажись врачу.':'Если повторится — к врачу.'}</p></div>`:''}
+   ${p7+g7>=7*60?`<div class="note">За неделю ${p7+g7} минут на двух инструментах. Следи, чтобы объём рос постепенно, и не играй больше часа подряд.</div>`:''}
+   <div class="kpis"><div><b>${d35}</b><span>дней из последних 35 (отдых тоже)</span></div><div><b>${p7}</b><span>минут пианино за 7 дней</span></div><div><b>${g7}</b><span>минут гитары за 7 дней</span></div><div><b>${acc[1]?Math.round(100*acc[0]/acc[1])+'%':'—'}</b><span>верных попыток за 7 дней</span></div></div>
+   <form id="df"><div class="row" style="align-items:flex-end"><label class="f" style="width:160px;margin:0"><span>Минут пианино</span><input type="text" inputmode="numeric" name="pm" value="${te?te.pm||'':''}" placeholder="20"></label><label class="f" style="width:160px;margin:0"><span>Минут гитары</span><input type="text" inputmode="numeric" name="gm" value="${te?te.gm||'':''}" placeholder="0"></label><span class="muted small">Сегодня в тренажёрах: ${da?`${da.ok} из ${da.n} верно (${Math.round(100*da.ok/da.n)}%)`:'пока ничего'}</span></div>
+   <p class="small" style="font-weight:600;margin:16px 0 6px">Руки</p><div class="scale">${HAND.map((x,i)=>`<label><input type="radio" name="hand" value="${i}" ${te&&te.hand===i?'checked':''}>${x}</label>`).join('')}</div>
+   <label class="f" style="margin-top:16px"><span>Где была ошибка и как исправил</span><textarea name="note" rows="2" placeholder="в 3-м такте левая не туда — замедлил, три чистых подряд">${esc(te?te.note||'':'')}</textarea></label>
+   <div class="row"><button class="btn" type="submit">Записать день</button><button class="btn ghost" type="button" id="drest">День отдыха</button></div></form></div></section>
+  <section class="pap sheet"><div class="wrap"><h2>Записи</h2><ul class="dlist">${es.slice().sort((a,b)=>a.d<b.d?1:-1).slice(0,40).map(e=>`<li><span class="dt">${fmtD(e.d)}</span><span>${e.rest?'<b>День отдыха</b>':`пианино ${e.pm||0} мин${e.gm?`, гитара ${e.gm}`:''}${e.hand!=null?` · руки: ${HAND[e.hand].toLowerCase()}`:''}${S.dayAcc[e.d]?` · верно ${Math.round(100*S.dayAcc[e.d].ok/S.dayAcc[e.d].n)}%`:''}`}${e.note?`<br><span class="muted">${esc(e.note)}</span>`:''}</span></li>`).join('')||'<li><span class="muted">Пока пусто. Записывай каждый день — и день отдыха тоже.</span></li>'}</ul></div></section>`;
+  $('#df').onsubmit=e=>{e.preventDefault();const f=e.target,pm=parseInt(f.pm.value)||0,gm=parseInt(f.gm.value)||0,hand=f.hand.value===''?null:+f.hand.value;if(!pm&&!gm&&hand==null&&!f.note.value.trim()){toast('Заполни минуты или самочувствие рук');return}
+    S.diary.entries=S.diary.entries.filter(x=>!(x.d===t&&!x.rest));S.diary.entries.push({d:t,pm,gm,hand,note:f.note.value.trim()});save();toast('Записано');V.diary()};
+  $('#drest').onclick=()=>{S.diary.entries=S.diary.entries.filter(x=>!(x.d===t&&x.rest));S.diary.entries.push({d:t,rest:1});save();toast('День отдыха засчитан');V.diary()}};
+
+// ================= БЕЗОПАСНОСТЬ =================
+V.safety=function(){PAGE='Безопасность';app().innerHTML=`<section class="wht sheet"><div class="wrap"><h2>Руки и безопасность</h2><div class="hr"></div><div class="txt">
+  <h3>Стоп-сигналы — прекращаем занятие</h3>${STOPH}<p>Если повторяется — к врачу. Никогда не «доигрывать через боль».</p>
+  <h3>Доза</h3><ul><li>15–30 минут в день, блоками по 5–10 минут с паузами.</li><li>Не больше 60 минут подряд; объём за неделю растёт постепенно.</li><li>Гитара и пианино — одни руки: считай обе в дневнике.</li><li>В модулях 1–3 — без октав и широких аккордов.</li><li>Держи общую физическую активность — это тоже профилактика.</li></ul>
+  <h3>Посадка</h3><ul><li>Локти примерно на уровне клавиш.</li><li>Передняя половина банкетки, ступни на полу, плечи свободны.</li><li>Кисть — «яйцо в ладони».</li></ul>
+  <h3>Как заниматься</h3><ul><li>Три чистых повтора подряд — потом дальше.</li><li>Ошибка → найди место → медленно → чисто.</li><li>Закончи 1–2 чистыми проигрываниями главного нового.</li></ul>
+  <div class="note">Курс не заменяет врача и педагога. Если что-то тревожит — покажись врачу, это нормально.</div></div></div></section>`};
+
+// ================= ПРОФИЛЬ =================
+V.profile=function(){PAGE='Профиль';app().innerHTML=`<section class="wht sheet"><div class="wrap"><h2>Профиль</h2><div class="hr"></div>
+  <label class="f"><span>Имя</span><input type="text" id="pn" value="${esc(S.name)}"></label>
+  <label class="f"><span>Своя песня</span><select id="ps">${SONGS.map(s=>`<option value="${s.id}" ${S.song&&S.song.id===s.id?'selected':''}>${esc(s.t)} — ${esc(s.a)}</option>`).join('')}<option value="custom" ${S.song&&S.song.custom?'selected':''}>Своя…</option></select></label>
+  <div class="row" id="pcw" ${S.song&&S.song.custom?'':'hidden'} style="max-width:760px"><input type="text" id="pct" placeholder="Название" value="${esc(S.song&&S.song.custom?S.song.t:'')}" style="flex:1"><input type="text" id="pca" placeholder="Исполнитель" value="${esc(S.song&&S.song.custom?S.song.a:'')}" style="flex:1"></div>
+  <div class="row" style="margin-top:14px"><button class="btn" id="psave" type="button">Сохранить</button></div>
+  <h3>Пианино</h3><p class="muted">${KB.midi==='on'?'MIDI включён.':'Подключить пианино по USB можно в любом тренажёре.'}</p>
+  <h3>Прогресс: сохранить или перенести</h3><p class="muted">Прогресс хранится в этом браузере. Для другого устройства или резервной копии — экспорт и импорт.</p>
+  <div class="row"><button class="btn ghost small" id="pexp" type="button">Экспорт прогресса</button><button class="btn ghost small" id="pimp" type="button">Импорт прогресса</button><button class="btn ghost small" id="prst" type="button">Сбросить всё</button></div><div id="pbox" style="margin-top:12px"></div></div></section>`;
+  $('#ps').onchange=()=>{$('#pcw').hidden=$('#ps').value!=='custom'};
+  $('#psave').onclick=()=>{const n=$('#pn').value.trim();if(!n){toast('Имя не может быть пустым');return}S.name=n;const v=$('#ps').value;if(v==='custom'){const t=$('#pct').value.trim();if(!t){toast('Напиши название песни');return}S.song={id:'custom',custom:1,t,a:$('#pca').value.trim()}}else S.song=SONGS.find(s=>s.id===v);save();toast('Сохранено')};
+  const pb=$('#pbox');
+  $('#pexp').onclick=()=>{pb.innerHTML=`<label class="f"><span>Скопируй этот текст и сохрани</span><textarea rows="5" readonly id="pet">${esc(JSON.stringify(S))}</textarea></label><button class="btn small" type="button" id="pcp">Скопировать</button>`;$('#pcp').onclick=async()=>{try{await navigator.clipboard.writeText($('#pet').value);toast('Скопировано')}catch(e){$('#pet').select();toast('Выдели и скопируй вручную')}}};
+  $('#pimp').onclick=()=>{pb.innerHTML=`<label class="f"><span>Вставь текст экспорта</span><textarea rows="5" id="pit"></textarea></label><button class="btn small" type="button" id="pio">Загрузить</button>`;$('#pio').onclick=()=>{try{const o=JSON.parse($('#pit').value);if(!o||typeof o!=='object'||!('lessons' in o))throw 0;S=norm(o);save();toast('Прогресс загружен');route()}catch(e){toast('Не получилось прочитать текст — проверь, что скопирован целиком')}}};
+  $('#prst').onclick=()=>{pb.innerHTML=`<div class="alert"><b>Удалить весь прогресс курса «Пианино»?</b><p style="margin:6px 0 10px">Отменить нельзя — сначала можно сделать экспорт.</p><div class="row"><button class="btn small" type="button" id="pry">Да, удалить</button><button class="btn small ghost" type="button" id="prn">Отмена</button></div></div>`;$('#prn').onclick=()=>pb.innerHTML='';$('#pry').onclick=()=>{S=DEF();save();OB={st:0,name:'',song:null};location.hash='#home';route()}}};
+
+// ================= КУРАТОР =================
+let SAMPLE=null,BUSY=false;
+const RULES=`Ты — ИИ-куратор онлайн-курса «Пианино для начинающих» (проект «Нота за нотой»). Ученик — подросток-самоучка на цифровом пианино; уже играет на гитаре (знает буквенные аккорды) и учится петь.
+Правила:
+1) Ты НЕ слышишь игру и записи и не видишь руки. Опирайся на описание ученика и цифры тренажёров.
+2) Безопасность рук: боль, онемение, покалывание — прекратить занятие; при повторе — к врачу. Не больше часа подряд, блоки 5–10 минут; гитара — общая нагрузка. Не ставь диагнозов.
+3) Сначала подсказка и наводящий вопрос, потом ответ. Аккорды известных песен «по памяти» — только как гипотезу «проверь на слух».
+4) Не пиши тексты песен (максимум 2–3 слова). Не переписывай чужие ноты целиком.
+5) Метод: процент верных попыток, «три чистых подряд», медленно в трудном месте; ноты по якорям и шагам; ритм со счётом «раз-и» и движением.
+6) Различай «исследования показывают» и «опыт педагогов». Отвечай по-русски, коротко (до 150 слов), образно, без лишнего жаргона.`;
+function ctxText(){const L=PAGE_LESSON||ALL[curIdx()];const hws=Object.entries(S.lessons).filter(([k,v])=>v.hw&&v.hw.v).map(([k,v])=>{const l=byId(k);return `Урок ${k}: `+(l&&l.hw?l.hw.fields.map(f=>`${f.label}: ${(v.hw.v[f.k]||'—').slice(0,400)}`).join(' | '):'')}).join('\n').slice(0,3000);
+  const tr=Object.entries(S.stats).map(([k,s])=>{const [id,l]=k.split(':');const p=s.last.length?Math.round(100*s.last.reduce((a,b)=>a+b,0)/s.last.length):0;return `${TR[id]?TR[id].title:id} ур.${+l+1}: ${p}%`}).join('; ');
+  const es=S.diary.entries.slice(-7).map(e=>e.rest?`${e.d}: отдых`:`${e.d}: пианино ${e.pm||0}, гитара ${e.gm||0}${e.hand!=null?', руки: '+HAND[e.hand]:''}`).join('; ');
+  return `Имя: ${S.name}. Своя песня: ${songStr()}. MIDI: ${KB.midi==='on'?'подключено':'нет'}.\nСейчас открыто: ${PAGE}. ${L?`Текущий урок: ${L.id} «${L.title}»${L.goal?'. Цель: '+L.goal:''}`:''}\nПройдено уроков: ${doneCount()} из ${ALL.length}.\nТренажёры: ${tr||'—'}.\nДневник: ${es||'пусто'}.\nДомашки:\n${hws||'пока нет'}`}
+function aiErr(e){const c=e&&e.code;if(c==='unavailable'||c==='not_granted'||!SAMPLE)return 'Куратор работает, когда курс открыт в Claude. Всё остальное на сайте работает как обычно.';if(c==='rate_limited')return 'Слишком много вопросов подряд. Подожди минуту.';return 'Куратор не ответил. Попробуй ещё раз чуть позже.'}
+async function askAI(input,onText){if(!SAMPLE)throw{code:'unavailable'};const r=await SAMPLE(input,{cache:false,modelTier:'default',onText:onText?(x=>onText(x.text)):undefined});return r.text}
+function md(t){let h=esc(t||'');h=h.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');const ls=h.split('\n');let out='',ul=false;ls.forEach(l=>{if(/^\s*[-•]\s+/.test(l)){if(!ul){out+='<ul>';ul=true}out+='<li>'+l.replace(/^\s*[-•]\s+/,'')+'</li>'}else{if(ul){out+='</ul>';ul=false}if(l.trim())out+='<p>'+l+'</p>'}});if(ul)out+='</ul>';return out}
+function renderChat(){const log=$('#chatlog');log.innerHTML=S.chat.length?S.chat.map(m=>`<div class="m ${m.r}">${m.r==='a'?`<div class="md">${md(m.t)}</div>`:esc(m.t)}</div>`).join(''):`<p class="muted">Спроси про ноты, аккорды, свою песню или руки. Куратор не слышит игру — описывай словами и цифрами тренажёров.</p>`;log.scrollTop=log.scrollHeight}
+async function sendChat(text){text=text.trim();if(!text||BUSY)return;S.chat.push({r:'u',t:text});S.chat=S.chat.slice(-30);save();renderChat();if(!SAMPLE){S.chat.push({r:'a',t:aiErr()});save();renderChat();return}
+  BUSY=true;const msgs=[];S.chat.slice(-12).forEach(m=>{const role=m.r==='u'?'user':'assistant',l=msgs[msgs.length-1];if(l&&l.role===role)l.content+='\n\n'+m.t;else msgs.push({role,content:m.t})});if(msgs[0]&&msgs[0].role!=='user')msgs.shift();
+  const a={r:'a',t:'…'};S.chat.push(a);renderChat();try{const t=await askAI({system:RULES+'\n\nКонтекст ученика:\n'+ctxText(),messages:msgs,max_tokens:700},x=>{a.t=x;renderChat()});a.t=t}catch(e){a.t=aiErr(e)}BUSY=false;save();renderChat()}
+async function checkHW(L,box){const r=LS(L.id),v=r.hw.v;if(L.hw.fields.every(f=>!(v[f.k]||'').trim())){toast('Сначала заполни домашку');return}if(!SAMPLE){box.innerHTML=`<div class="fbk"><b>Куратор</b><p>${esc(aiErr())}</p></div>`;return}
+  box.innerHTML='<div class="fbk"><b>Куратор</b><p class="muted">Читаю…</p></div>';const inp=`Проверь домашку урока ${L.id} «${L.title}». Задание: ${L.hw.task.replace(/<[^>]+>/g,'').replace('{SONG}',songStr())}\nКритерии: ${L.hw.check}\nОтветы ученика:\n${L.hw.fields.map(f=>`${f.label}: ${v[f.k]||'—'}`).join('\n')}\nОтветь: что хорошо, что уточнить или исправить, один следующий шаг. До 150 слов.`;
+  try{const t=await askAI({system:RULES+'\n\nКонтекст ученика:\n'+ctxText(),messages:[{role:'user',content:inp}],max_tokens:600},x=>{box.innerHTML=`<div class="fbk"><b>Куратор</b><div class="md">${md(x)}</div></div>`});r.hw.fb=t;save();box.innerHTML=`<div class="fbk"><b>Куратор</b><div class="md">${md(t)}</div></div>`}catch(e){box.innerHTML=`<div class="fbk"><b>Куратор</b><p>${esc(aiErr(e))}</p></div>`}}
+function initChat(){const fab=$('#fab'),ch=$('#chat');fab.onclick=()=>{ch.hidden=!ch.hidden;fab.setAttribute('aria-expanded',!ch.hidden);if(!ch.hidden){renderChat();$('#chatin').focus()}};$('#chatx').onclick=()=>{ch.hidden=true;fab.setAttribute('aria-expanded','false')};
+  $('#chatclr').onclick=()=>{S.chat=[];save();renderChat()};$('#chatf').onsubmit=e=>{e.preventDefault();const v=$('#chatin').value;$('#chatin').value='';sendChat(v)};$('#chatin').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('#chatf').requestSubmit()}};
+  $('#chips').innerHTML=['Подскажи по текущему уроку','Как быстрее читать ноты?','Устали руки — что делать?','Какие аккорды в моей песне?'].map(t=>`<button type="button">${t}</button>`).join('');$('#chips').onclick=e=>{const b=e.target.closest('button');if(b)sendChat(b.textContent)};
+  try{const c=window.claude;if(c&&typeof c.use==='function')c.use('sample').then(s=>{SAMPLE=s||null}).catch(()=>{})}catch(e){}}
+
+storeWarn();initChat();route();
+})();
+</script>
+</body></html>
